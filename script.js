@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initEventModal();
 
+    initCareerModal();
+
     // 2. Inisialisasi Scroll Up Button
     initScrollUp();
 
@@ -791,3 +793,221 @@ document.getElementById('service-popup').addEventListener('click', function (e) 
         closeServiceModal();
     }
 });
+
+/* ==================== 13. APPAREL FILTER (NEW) ==================== */
+function initApparelFilter() {
+    const filterBtns = document.querySelectorAll('.apparel__item');
+    const products = document.querySelectorAll('.apparel__card');
+
+    if (filterBtns.length === 0) return; // Keluar jika bukan halaman apparel
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // 1. Hapus kelas active dari semua tombol
+            filterBtns.forEach(b => b.classList.remove('active-apparel'));
+            // 2. Tambah kelas active ke tombol yang diklik
+            btn.classList.add('active-apparel');
+
+            const filterValue = btn.getAttribute('data-filter');
+
+            // 3. Logika Filter Produk
+            products.forEach(product => {
+                if (filterValue === 'all') {
+                    // Jika 'all', tampilkan semua dengan animasi
+                    product.classList.remove('hide-product');
+                    product.classList.add('reveal-up');
+                } else {
+                    // Cek apakah produk punya class sesuai filter (misal 'tshirt')
+                    if (product.classList.contains(filterValue)) {
+                        product.classList.remove('hide-product');
+                        product.classList.add('reveal-up');
+                    } else {
+                        // Sembunyikan produk yang tidak sesuai
+                        product.classList.add('hide-product');
+                        product.classList.remove('reveal-up');
+                    }
+                }
+            });
+        });
+    });
+}
+
+/* ==================== 14. LOGIKA MODAL KARIR ==================== */
+function initCareerModal() {
+    const modal = document.getElementById('career-modal');
+    if (!modal) return; // Jika tidak di halaman karir, stop.
+
+    const detailBtns = document.querySelectorAll('.career-detail-btn');
+    const closeBtn = document.getElementById('career-modal-close');
+
+    // Elemen dalam modal
+    const mTitle = document.getElementById('career-modal-title');
+    const mStatus = document.getElementById('career-modal-status');
+    const mSpecs = document.getElementById('career-modal-specs');
+    const mFooter = document.getElementById('career-modal-footer');
+
+    // Fungsi Buka Modal
+    const openCareerModal = (btn) => {
+        const title = btn.getAttribute('data-title');
+        const status = btn.getAttribute('data-status'); // "true" atau "false" (string)
+        const specs = btn.getAttribute('data-specs'); // HTML string
+        const link = btn.getAttribute('data-link');
+
+        // 1. Isi Data
+        mTitle.textContent = title;
+        mSpecs.innerHTML = specs;
+
+        // 2. Atur Badge Status
+        if (status === 'true') {
+            mStatus.textContent = "Lowongan Dibuka";
+            mStatus.className = "career-badge open";
+
+            // 3. Atur Tombol (Jika Buka -> Link ke GForm)
+            mFooter.innerHTML = `
+                <a href="${link}" target="_blank" class="button button--primary button--block">
+                    Lamar Sekarang <i class='bx bx-send'></i>
+                </a>
+            `;
+        } else {
+            mStatus.textContent = "Lowongan Ditutup";
+            mStatus.className = "career-badge closed";
+
+            // 3. Atur Tombol (Jika Tutup -> Tombol Mati)
+            mFooter.innerHTML = `
+                <button class="button button--disabled" disabled style="width:100%">
+                    Pendaftaran Belum Dibuka
+                </button>
+            `;
+        }
+
+        // 4. Tampilkan Modal
+        modal.classList.add('show-modal');
+        document.body.style.overflow = 'hidden';
+    };
+
+    // Fungsi Tutup Modal
+    const closeCareerModal = () => {
+        modal.classList.remove('show-modal');
+        document.body.style.overflow = 'auto';
+    };
+
+    // Event Listeners
+    detailBtns.forEach(btn => {
+        btn.addEventListener('click', () => openCareerModal(btn));
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeCareerModal);
+
+    // Klik di luar modal = tutup
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCareerModal();
+    });
+}
+
+/* ==================== RESELLER MODAL & FORM LOGIC ==================== */
+
+// 1. Variable & Elements
+const resellerModal = document.getElementById('resellerModal');
+const selectedPackageInput = document.getElementById('selectedPackage');
+const fileInput = document.getElementById('fileUpload');
+
+// 2. Fungsi Buka Modal
+function openResellerModal(packageName) {
+    if (!resellerModal) return;
+
+    // Set nilai paket di input hidden
+    if (selectedPackageInput) {
+        selectedPackageInput.value = packageName;
+    }
+
+    // Tampilkan Modal
+    resellerModal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Stop scroll
+}
+
+// 3. Fungsi Tutup Modal
+function closeResellerModal() {
+    if (!resellerModal) return;
+    resellerModal.classList.remove('active');
+    document.body.style.overflow = 'auto'; // Resume scroll
+}
+
+// 4. Tutup jika klik di luar area konten
+if (resellerModal) {
+    resellerModal.addEventListener('click', (e) => {
+        if (e.target === resellerModal) {
+            closeResellerModal();
+        }
+    });
+}
+
+// 5. Handle File Upload (Convert to Base64)
+if (fileInput) {
+    fileInput.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                // Simpan data base64 ke input hidden
+                document.getElementById('fileData').value = e.target.result.split(',')[1]; // Ambil data setelah koma
+                document.getElementById('fileName').value = file.name;
+                document.getElementById('mimeType').value = file.type;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+}
+
+// 6. Handle Form Submit (AJAX to Google Apps Script)
+const resellerForm = document.getElementById('resellerForm');
+if (resellerForm) {
+    resellerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const btnSubmit = document.getElementById('btnSubmit');
+        const btnText = document.getElementById('btnText');
+
+        // Ubah tombol jadi loading
+        const originalText = btnText.innerText;
+        btnText.innerText = 'Mengirim...';
+        btnSubmit.disabled = true;
+
+        // Ambil Data Form
+        const formData = new FormData(resellerForm);
+        const data = Object.fromEntries(formData.entries());
+
+        // --- URL GOOGLE APPS SCRIPT ANDA ---
+        // GANTI URL INI NANTI SETELAH DEPLOY SCRIPT (Langkah 4)
+        const SCRIPT_URL = 'URL_DEPLOYMENT_GOOGLE_APPS_SCRIPT_ANDA';
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify(data), // Kirim sebagai JSON string
+            mode: 'no-cors' // Penting agar tidak kena blokir browser
+        })
+            .then(() => {
+                // Berhasil (Karena no-cors, kita asumsikan berhasil jika tidak error)
+                alert('Pendaftaran Berhasil! Anda akan diarahkan ke WhatsApp Admin.');
+
+                // Format Pesan WA
+                const waMessage = `Halo Admin BAJM, saya *${data.nama}* dari *${data.kota}* sudah mengisi form reseller.\n\nPaket: ${data.package}\nKebutuhan: ${data.kebutuhan}\n\nMohon dicek datanya. Terima kasih.`;
+
+                const waLink = `https://wa.me/6287723477387?text=${encodeURIComponent(waMessage)}`;
+
+                // Redirect ke WA
+                window.location.href = waLink;
+
+                // Reset Form
+                resellerForm.reset();
+                closeResellerModal();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan. Silakan coba lagi atau hubungi admin via WA manual.');
+            })
+            .finally(() => {
+                btnText.innerText = originalText;
+                btnSubmit.disabled = false;
+            });
+    });
+}
