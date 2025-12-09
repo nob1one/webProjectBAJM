@@ -1,0 +1,793 @@
+/* ==================== FUNGSI SAAT DOKUMEN SIAP ==================== */
+// Definisikan variabel global yang akan dipakai banyak fungsi
+const header = document.getElementById('header');
+const navMenu = document.getElementById('nav-menu');
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // 1. Inisialisasi Navbar (Sticky & Mobile)
+    initNavbar();
+
+    initMobileDropdown();
+
+    initEventModal();
+
+    // 2. Inisialisasi Scroll Up Button
+    initScrollUp();
+
+    // 3. Inisialisasi "Read More" Toggle (di Home)
+    initProfileToggle();
+
+    // 4. Inisialisasi Hero Slider (di Home)
+    initHeroSlider();
+
+    // 4.B Inisialisasi galeri auto silder (di home)
+    initGaleriAutoScroll();
+
+    // [BARU] Panggil fungsi data parts
+    initPartsSlider();
+
+    // 5. Inisialisasi Slider Generic (Galeri, Testimoni, Parts)
+    initGenericSliders();
+
+    // 6. Inisialisasi Animasi Scroll (AOS-style)
+    initAnimateOnScroll();
+
+    // 7. Inisialisasi Scrollspy (Highlight Nav Link)
+    // Disesuaikan untuk halaman non-index
+    if (document.body.contains(document.getElementById('home'))) {
+        initScrollSpy();
+    } else {
+        // Halaman lain, hapus semua active-link kecuali yang relevan
+        deactivateAllNavLinks();
+        const currentPage = window.location.pathname.split('/').pop();
+        const activeLink = document.querySelector(`.nav__link[href*="${currentPage}"]`);
+        if (activeLink) {
+            activeLink.classList.add('active-link');
+        }
+    }
+
+    // 8. Inisialisasi Form Kontak (di Contact)
+    initContactForm();
+
+    // 9. Set Tahun di Footer
+    initFooterYear();
+
+    // 10. Inisialisasi Mitra Slider (BARU)
+    initMitraSlider();
+});
+
+
+/* ==================== 1. NAVBAR ==================== */
+function initNavbar() {
+    // const header = document.getElementById('header'); // <-- HAPUS DARI SINI
+    // const navMenu = document.getElementById('nav-menu'); // <-- HAPUS DARI SINI
+    const navToggle = document.getElementById('nav-toggle');
+    const navClose = document.getElementById('nav-close');
+    const navLinks = document.querySelectorAll('.nav__link');
+    const clickableNavLinks = document.querySelectorAll('.nav__link:not(.nav__dropdown-link)');
+
+    // Fungsi: Efek sticky navbar saat scroll
+    const scrollHeader = () => {
+        if (!header) return; // Tambahkan penjaga
+        if (window.scrollY >= 50) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    };
+    window.addEventListener('scroll', scrollHeader);
+
+    // Fungsi: Tampilkan menu mobile (hamburger)
+    if (navToggle) {
+        navToggle.addEventListener('click', () => {
+            if (navMenu) navMenu.classList.add('show-menu');
+        });
+    }
+
+    // Fungsi: Sembunyikan menu mobile (tombol close)
+    if (navClose) {
+        navClose.addEventListener('click', () => {
+            if (navMenu) navMenu.classList.remove('show-menu');
+        });
+    }
+
+    // Fungsi: Sembunyikan menu mobile saat link diklik
+    clickableNavLinks.forEach(link => { // Menggunakan variabel baru
+        link.addEventListener('click', () => {
+            if (navMenu) {
+                navMenu.classList.remove('show-menu');
+            }
+        });
+    });
+}
+
+/* ==================== 2. SCROLL UP BUTTON ==================== */
+function initScrollUp() {
+    const scrollUp = document.getElementById('scroll-up');
+    if (!scrollUp) return;
+
+    const showScrollUp = () => {
+        if (window.scrollY >= 350) {
+            scrollUp.classList.add('show-scroll');
+        } else {
+            scrollUp.classList.remove('show-scroll');
+        }
+    };
+    window.addEventListener('scroll', showScrollUp);
+}
+
+/* ==================== 3. PROFILE "READ MORE" TOGGLE ==================== */
+function initProfileToggle() {
+    const toggleButton = document.getElementById('profile-toggle');
+    const descriptionBox = document.getElementById('profile-desc');
+    if (!toggleButton || !descriptionBox) return;
+
+    toggleButton.addEventListener('click', () => {
+        const isExpanded = descriptionBox.classList.toggle('expanded');
+
+        if (isExpanded) {
+            toggleButton.innerHTML = "Lebih Sedikit <i class='bx bx-chevron-up'></i>";
+        } else {
+            toggleButton.innerHTML = "Selengkapnya <i class='bx bx-chevron-right'></i>";
+        }
+    });
+}
+
+/* ==================== 4. HERO SLIDER (FADE) ==================== */
+function initHeroSlider() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-nav-dot');
+    if (slides.length === 0) return;
+
+    let currentSlide = 0;
+    const slideTime = 5000; // 5 detik
+
+    function showSlide(index) {
+        // Sembunyikan semua slide dan dot
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        // Tampilkan slide dan dot yang dipilih
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        let next = (currentSlide + 1) % slides.length;
+        showSlide(next);
+    }
+
+    // Klik dots
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+        });
+    });
+
+    // Auto-slide
+    setInterval(nextSlide, slideTime);
+}
+
+/* ==================== 4.B GALERI AUTO-SCROLL ==================== */
+function initGaleriAutoScroll() {
+    const track = document.getElementById('galeri-track');
+    if (!track) return;
+
+    // Ambil semua slide asli
+    const slides = Array.from(track.children);
+    if (slides.length === 0) return;
+
+    // Duplikasi semua slide
+    slides.forEach(slide => {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+    });
+}
+
+/* ==================== 4.5. FUNGSI BARU UNTUK PARTS SLIDER ==================== */
+function initPartsSlider() {
+    const track = document.getElementById('parts-track');
+    if (!track) return; // Keluar jika elemen tidak ditemukan
+
+    // --- PUSAT DATA PART ANDA ---
+    // Cukup tambahkan item baru di daftar ini.
+    const partsData = [
+        {
+            img: 'ban_FDR.jpg',
+            title: 'Ban FDR'
+        },
+        {
+            img: 'FDR_champion.jpg',
+            title: 'Ban FDR Champion'
+        },
+        {
+            img: 'FDR_ultimate.jpg',
+            title: 'Ban FDR Ultimate'
+        },
+        {
+            img: 'cover_body.jpg',
+            title: 'Cover Body Besar Beat 24'
+        },
+        {
+            img: 'cover_body2.jpg',
+            title: 'Cover Body Besar Beat 24'
+        },
+        {
+            img: 'front_fender.jpg',
+            title: 'Spakbor Beat 24'
+        },
+        {
+            img: 'front_winker.jpg',
+            title: 'Front Winker Stylo 160'
+        },
+        {
+            img: 'KYTA_master_rem.jpg',
+            title: 'Master Rem KYTA'
+        },
+        {
+            img: 'KYTA_upside_down_aerox.jpg',
+            title: 'Shockbreaker Depn Aerox'
+        },
+        {
+            img: 'KYTA_upside_down_vario.jpg',
+            title: 'Shockbreaker Depn Vario'
+        },
+        {
+            img: 'KYTA_upside_down1.jpg',
+            title: 'Shockbreaker Depn Aerox'
+        },
+        {
+            img: 'legshield.jpg',
+            title: 'Legshield Dalam Supra X'
+        },
+        {
+            img: 'steering_cone.jpg',
+            title: 'Stering Cone RPD'
+        },
+        {
+            img: 'tutup_tangki.jpg',
+            title: 'Tutup Tangki Cadangan Air Radiator'
+        }
+
+    ];
+    // --- BATAS PUSAT DATA ---
+
+
+    let htmlToInject = ''; // Siapkan string kosong
+
+    // Loop data dan buat HTML string
+    partsData.forEach(part => {
+        // Ganti placeholder jika perlu
+        const imageUrl = part.img.startsWith('https') ? part.img : `img/part_ekslusife/${part.img}`;
+
+        htmlToInject += `
+            <div class="slider-slide">
+                <div class="parts__card">
+                    <img src="${imageUrl}" alt="${part.title}" class="parts__img">
+                    <h3 class="parts__title">${part.title}</h3>
+                </div>
+            </div>
+        `;
+    });
+
+    // Masukkan semua HTML string ke dalam track
+    track.innerHTML = htmlToInject;
+}
+
+
+/* ==================== 5. GENERIC SLIDER (CUSTOM MOBILE COLUMNS) ==================== */
+function initGenericSliders() {
+    const sliders = document.querySelectorAll('.slider-container');
+
+    sliders.forEach(slider => {
+        // Skip galeri auto-scroll
+        if (slider.id === 'gallery-container') return;
+
+        const track = slider.querySelector('.slider-track');
+        if (!track) return;
+
+        // Simpan elemen slide ASLI
+        Array.from(track.children).forEach(child => {
+            if (!child.classList.contains('clone-slide')) {
+                child.classList.add('original-slide');
+            }
+        });
+
+        // Fungsi build slider
+        const buildSlider = () => {
+            // 1. BERSIHKAN DUPLIKAT LAMA
+            const oldClones = track.querySelectorAll('.clone-slide');
+            oldClones.forEach(clone => clone.remove());
+
+            // 2. AMBIL SLIDE ASLI
+            const slides = Array.from(track.querySelectorAll('.original-slide'));
+            const originalCount = slides.length;
+            if (originalCount === 0) return;
+
+            // 3. CEK APAKAH BUTUH LOOPING?
+            const isBranch = slider.classList.contains('branch-slider');
+            const isDesktop = window.innerWidth >= 768;
+            let needsLoop = true;
+
+            // Desktop Branch = Grid (Tanpa Slider)
+            if (isBranch && isDesktop) {
+                needsLoop = false;
+                track.style.transform = 'none';
+                track.style.transition = 'none';
+                slides.forEach(s => s.style.flexBasis = 'auto');
+                return;
+            }
+
+            // 4. PROSES CLONING
+            if (needsLoop) {
+                slides.forEach(slide => {
+                    const clone = slide.cloneNode(true);
+                    clone.classList.remove('original-slide');
+                    clone.classList.add('clone-slide');
+                    clone.setAttribute('aria-hidden', 'true');
+                    track.appendChild(clone);
+                });
+            }
+
+            // 5. ATUR SLIDES PER VIEW (INI BAGIAN YANG DIUBAH)
+            let slidesPerView = 1;
+
+            if (window.innerWidth >= 992) {
+                // Desktop Large
+                slidesPerView = parseInt(slider.getAttribute('data-slides-to-show')) || 4;
+            } else if (window.innerWidth >= 768) {
+                // Tablet
+                slidesPerView = 3;
+            } else {
+                // --- MOBILE (< 768px) ---
+                // Jika slider ini adalah PARTS atau TESTIMONI, tampilkan 2
+                if (slider.classList.contains('parts-slider') || slider.classList.contains('testimoni-slider')) {
+                    slidesPerView = 2;
+                } else {
+                    // Selain itu (Branch, dll) tetap 1
+                    slidesPerView = 1;
+                }
+            }
+
+            const containerWidth = slider.getBoundingClientRect().width;
+            const slideWidth = containerWidth / slidesPerView;
+            const allSlides = Array.from(track.children);
+
+            allSlides.forEach(slide => {
+                slide.style.flexBasis = `${slideWidth}px`;
+                slide.style.flexShrink = '0';
+                // Tambahkan padding sedikit agar tidak nempel antar kolom di mobile 2 grid
+                if (window.innerWidth < 768 && slidesPerView === 2) {
+                    slide.style.padding = '0 5px';
+                }
+            });
+
+            return { slidesPerView, slideWidth, originalCount };
+        };
+
+        let sliderConfig = buildSlider();
+        let currentIndex = 0;
+        let isTransitioning = false;
+
+        const moveToSlide = (index, animate = true) => {
+            if (!sliderConfig) return;
+            const { slideWidth } = sliderConfig;
+
+            if (animate) {
+                track.style.transition = 'transform 0.5s ease-in-out';
+            } else {
+                track.style.transition = 'none';
+            }
+            track.style.transform = `translateX(-${index * slideWidth}px)`;
+            currentIndex = index;
+        };
+
+        window.addEventListener('resize', () => {
+            setTimeout(() => {
+                sliderConfig = buildSlider();
+                currentIndex = 0;
+                if (sliderConfig) moveToSlide(0, false);
+            }, 200);
+        });
+
+        // Tombol Next & Prev (Sama seperti sebelumnya)
+        const nextBtn = slider.querySelector('.slider-button.next');
+        if (nextBtn) {
+            const newNext = nextBtn.cloneNode(true);
+            nextBtn.parentNode.replaceChild(newNext, nextBtn);
+            newNext.addEventListener('click', () => {
+                if (!sliderConfig || isTransitioning) return;
+                isTransitioning = true;
+                currentIndex++;
+                moveToSlide(currentIndex);
+                track.addEventListener('transitionend', () => {
+                    if (currentIndex === sliderConfig.originalCount) moveToSlide(0, false);
+                    isTransitioning = false;
+                }, { once: true });
+            });
+        }
+
+        const prevBtn = slider.querySelector('.slider-button.prev');
+        if (prevBtn) {
+            const newPrev = prevBtn.cloneNode(true);
+            prevBtn.parentNode.replaceChild(newPrev, prevBtn);
+            newPrev.addEventListener('click', () => {
+                if (!sliderConfig || isTransitioning) return;
+                isTransitioning = true;
+                if (currentIndex === 0) {
+                    moveToSlide(sliderConfig.originalCount, false);
+                    setTimeout(() => {
+                        currentIndex = sliderConfig.originalCount - 1;
+                        moveToSlide(currentIndex, true);
+                    }, 20);
+                } else {
+                    currentIndex--;
+                    moveToSlide(currentIndex);
+                }
+                track.addEventListener('transitionend', () => { isTransitioning = false; }, { once: true });
+            });
+        }
+    });
+}
+
+/* ==================== 6. ANIMATE ON SCROLL (AOS) ==================== */
+function initAnimateOnScroll() {
+    const revealElements = document.querySelectorAll('.reveal-fade, .reveal-left, .reveal-right, .reveal-up');
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Ambil data-delay jika ada
+                const delay = entry.target.dataset.delay || 0;
+
+                setTimeout(() => {
+                    entry.target.classList.add('reveal-visible');
+                }, delay);
+
+                // Berhenti mengamati setelah animasi
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1 // 10% elemen terlihat
+    });
+
+    revealElements.forEach(el => {
+        observer.observe(el);
+    });
+}
+
+/* ==================== 7. SCROLLSPY (ACTIVE NAV LINK) ==================== */
+function initScrollSpy() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav__link');
+
+    const onScroll = () => {
+        const scrollY = window.pageYOffset;
+
+        sections.forEach(section => {
+            const sectionHeight = section.offsetHeight;
+            const sectionTop = section.offsetTop - (header.offsetHeight + 50); // Tambah offset
+            const sectionId = section.getAttribute('id');
+
+            const correspondingLink = document.querySelector(`.nav__link[href*="#${sectionId}"]`);
+
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                if (correspondingLink) {
+                    deactivateAllNavLinks();
+                    correspondingLink.classList.add('active-link');
+                }
+            }
+        });
+
+        // Cek jika di paling atas (Hero)
+        if (scrollY < 300) {
+            deactivateAllNavLinks();
+            const homeLink = document.querySelector('.nav__link[href="index.html"]');
+            if (homeLink) homeLink.classList.add('active-link');
+        }
+    };
+
+    window.addEventListener('scroll', onScroll);
+}
+
+// Helper untuk Scrollspy
+function deactivateAllNavLinks() {
+    document.querySelectorAll('.nav__link').forEach(link => {
+        link.classList.remove('active-link');
+    });
+}
+
+
+/* ==================== 8. KONTAK FORM (DUMMY) ==================== */
+function initContactForm() {
+    const contactForm = document.getElementById('contact-form');
+    if (!contactForm) return;
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Mencegah form submit
+
+        // Ambil data (opsional, untuk validasi)
+        const name = contactForm.querySelector('input[name="name"]').value;
+        const email = contactForm.querySelector('input[name="email"]').value;
+        const message = contactForm.querySelector('textarea[name="message"]').value;
+
+        if (!name || !email || !message) {
+            alert('Harap isi semua kolom!');
+            return;
+        }
+
+        // Tampilkan alert sukses (dummy)
+        alert('Terima kasih! Pesan Anda telah terkirim (ini adalah simulasi).');
+
+        // Reset form
+        contactForm.reset();
+    });
+}
+
+/* ==================== 9. FOOTER YEAR ==================== */
+function initFooterYear() {
+    const yearSpan = document.getElementById('footer-year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+}
+
+/* ==================== 10. MITRA SLIDER (CLONING) ==================== */
+function initMitraSlider() {
+    const track = document.querySelector('.mitra__slider');
+    if (!track) return;
+
+    // Ambil semua logo asli
+    const slides = Array.from(track.children);
+
+    // Duplikasi semua logo
+    slides.forEach(slide => {
+        const clone = slide.cloneNode(true);
+        // Tambahkan atribut 'aria-hidden' untuk aksesibilitas
+        clone.setAttribute('aria-hidden', true);
+        track.appendChild(clone);
+    });
+}
+
+
+/* ==================== 11. MOBILE DROPDOWN TOGGLE ==================== */
+function initMobileDropdown() {
+    // Hanya jalankan logika ini jika layar mobile (< 768px)
+    if (window.innerWidth >= 768) return;
+
+    const dropdownToggles = document.querySelectorAll('.nav__dropdown-link');
+
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.preventDefault(); // Mencegah link melompat ke atas (#)
+
+            const parent = toggle.parentElement; // Ambil elemen <li> pembungkus (.nav__dropdown)
+
+            // Tutup dropdown lain (opsional, agar rapi - accordion effect)
+            document.querySelectorAll('.nav__dropdown').forEach(item => {
+                if (item !== parent) {
+                    item.classList.remove('active-dropdown');
+                }
+            });
+
+            // Toggle dropdown yang diklik
+            parent.classList.toggle('active-dropdown');
+        });
+    });
+}
+
+/* ==================== 12. LOGIKA MODAL DETAIL EVENT ==================== */
+function initEventModal() {
+    const modal = document.getElementById('event-detail-modal');
+    // Jika modal tidak ada (bukan di halaman event), hentikan fungsi
+    if (!modal) return;
+
+    const detailButtons = document.querySelectorAll('.event__detail-btn');
+    const closeButton = document.getElementById('modal-close');
+    const modalImage = document.getElementById('modal-image');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDate = document.getElementById('modal-date');
+    const modalDescription = document.getElementById('modal-description');
+
+    // Fungsi untuk membuka modal
+    const openModal = (eventData) => {
+        // Isi data modal
+        modalImage.src = eventData.image;
+        modalTitle.textContent = eventData.title;
+        modalDate.textContent = eventData.date;
+        modalDescription.innerHTML = eventData.description; // Gunakan innerHTML untuk tag <p>
+
+        // Tampilkan modal
+        modal.classList.add('show-modal');
+        // Nonaktifkan scroll body
+        document.body.style.overflow = 'hidden';
+    };
+
+    // Fungsi untuk menutup modal
+    const closeModal = () => {
+        modal.classList.remove('show-modal');
+        // Aktifkan kembali scroll body
+        document.body.style.overflow = 'auto';
+    };
+
+    // Event listener untuk tombol Detail
+    detailButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            // Ambil data dari atribut data-*
+            const eventData = {
+                title: button.getAttribute('data-title'),
+                date: button.getAttribute('data-date'),
+                image: button.getAttribute('data-image'),
+                description: button.getAttribute('data-description'),
+            };
+            openModal(eventData);
+        });
+    });
+
+    // Event listener untuk tombol Tutup (X) dan klik di luar area modal
+    closeButton.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        // Jika yang diklik adalah area di luar modal content
+        if (e.target.classList.contains('modal')) {
+            closeModal();
+        }
+    });
+
+    // Tambahkan event listener untuk tombol ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('show-modal')) {
+            closeModal();
+        }
+    });
+}
+
+/* ==================== SERVICE MODAL LOGIC ==================== */
+
+// 1. Data Service (Database Sederhana)
+// Silakan ubah harga dan list item sesuai kebutuhan asli bengkel
+const serviceData = {
+    'tuneup': {
+        title: "Tune Up / Servis Berkala",
+        img: "img/activity/1.jpg", // Ganti dengan foto servis yang relevan
+        desc: "Pengerjaan meliputi pembersihan Throttle Body/Karburator, pengecekan filter udara, busi, setel klep (jika perlu), pengecekan rem, tegangan aki, dan pelumasan rantai/CVT.",
+        items: [
+            { name: "Jasa Servis Ringan", price: "Rp 35.000 - 50.000" },
+            { name: "Carb/Injector Cleaner", price: "Rp 25.000" },
+            { name: "Busi (Jika ganti)", price: "Rp 15.000 - 85.000" },
+            { name: "Filter Udara (Jika ganti)", price: "Rp 45.000 - 75.000" }
+        ]
+    },
+    'oli': {
+        title: "Ganti Oli Mesin & Gardan",
+        img: "img/partner/LOGO MOTUL.png", // Bisa pakai logo oli atau foto ganti oli
+        desc: "Penggantian oli mesin dan oli gardan menggunakan mesin sedot (vaccum) atau manual drain untuk memastikan oli kotor terbuang maksimal.",
+        items: [
+            { name: "Jasa Ganti Oli", price: "GRATIS" },
+            { name: "Oli MPX 2 (Matik)", price: "Rp 45.000" },
+            { name: "Oli Shell Advance", price: "Rp 55.000" },
+            { name: "Oli Motul Scooter", price: "Rp 75.000" },
+            { name: "Oli Gardan", price: "Rp 15.000" }
+        ]
+    },
+    'cvt': {
+        title: "Servis & Upgrade CVT",
+        img: "img/part_ekslusife/KYTA_upside_down_vario.jpg", // Ganti foto CVT
+        desc: "Membersihkan area CVT dari debu dan kotoran, pemberian grease ulang, serta pengecekan roller, v-belt, dan kampas ganda. Tersedia paket upgrade anti-gredeg.",
+        items: [
+            { name: "Jasa Servis CVT", price: "Rp 35.000" },
+            { name: "Grease CVT High Temp", price: "Rp 10.000" },
+            { name: "Roller Racing (Set)", price: "Mulai Rp 90.000" },
+            { name: "V-Belt (Jika ganti)", price: "Rp 110.000 - 150.000" },
+            { name: "Mangkok Ganda Custom", price: "Rp 250.000" }
+        ]
+    },
+    'rem': {
+        title: "Servis Pengereman",
+        img: "img/part_ekslusife/KYTA_master_rem.jpg",
+        desc: "Pengecekan ketebalan kampas rem, pembersihan kaliper, penggantian minyak rem (bleeding) agar pengereman kembali pakem.",
+        items: [
+            { name: "Jasa Servis Rem", price: "Rp 20.000" },
+            { name: "Minyak Rem Dot 4", price: "Rp 15.000" },
+            { name: "Kampas Rem Depan (Ori)", price: "Rp 45.000 - 75.000" },
+            { name: "Kampas Rem Belakang", price: "Rp 35.000 - 60.000" }
+        ]
+    },
+    'mesin': {
+        title: "Servis Berat / Turun Mesin",
+        img: "img/activity/4.jpg", // Foto mesin bongkar
+        desc: "Perbaikan total untuk masalah ngebul, suara kasar, atau hilang kompresi. Meliputi skir klep, ganti seher, korter blok, hingga ganti stang seher.",
+        items: [
+            { name: "Jasa Turun Mesin Atas", price: "Mulai Rp 150.000" },
+            { name: "Jasa Belah Mesin Total", price: "Mulai Rp 350.000" },
+            { name: "Paking Top Set", price: "Rp 35.000 - 85.000" },
+            { name: "Seher Kit (Piston)", price: "Tergantung Tipe" },
+            { name: "Jasa Bubut / Korter", price: "Rp 45.000" }
+        ]
+    },
+    'part': {
+        title: "Pemasangan Sparepart",
+        img: "img/part_ekslusife/cover_body.jpg",
+        desc: "Bantu pasang aksesoris atau body part yang dibeli di toko kami. Pengerjaan rapi dan presisi.",
+        items: [
+            { name: "Pasang Ban (Mesin)", price: "Rp 20.000" },
+            { name: "Pasang Lampu / Listrik", price: "Mulai Rp 25.000" },
+            { name: "Pasang Shockbreaker", price: "Rp 35.000" },
+            { name: "Pasang Body Halus", price: "Kondisional" }
+        ]
+    },
+    'konsul': {
+        title: "Konsultasi Mekanik",
+        img: "img/activity/5.jpg", // Foto mekanik ngobrol
+        desc: "Diskusikan keluhan motor Anda sebelum melakukan servis. Kami akan memberikan estimasi biaya transparan di awal.",
+        items: [
+            { name: "Cek Fisik & Suara Mesin", price: "GRATIS" },
+            { name: "Estimasi Biaya", price: "GRATIS" },
+            { name: "Rekomendasi Part", price: "GRATIS" }
+        ]
+    },
+    'visit': {
+        title: "Layanan Mekanik Visit",
+        img: "img/activity/8.jpg", // Foto mekanik di jalan/rumah
+        desc: "Motor mogok atau tidak sempat ke bengkel? Mekanik kami siap datang ke rumah atau lokasi Anda (Radius max 5km dari bengkel).",
+        items: [
+            { name: "Biaya Transport (Dekat)", price: "Rp 20.000" },
+            { name: "Biaya Transport (>3km)", price: "Rp 35.000" },
+            { name: "Jasa Servis", price: "Sesuai Kerusakan" }
+        ]
+    }
+};
+
+// 2. Fungsi Buka Modal
+function openServiceModal(key) {
+    const modal = document.getElementById('service-popup');
+    const data = serviceData[key];
+
+    if (!data) return; // Jika data tidak ditemukan
+
+    // Isi Konten Modal
+    document.getElementById('modal-service-title').textContent = data.title;
+    document.getElementById('modal-service-img').src = data.img;
+    document.getElementById('modal-service-desc').textContent = data.desc;
+
+    // Generate Tabel Harga
+    const tableBody = document.getElementById('modal-service-table');
+    tableBody.innerHTML = ''; // Kosongkan dulu
+
+    data.items.forEach(item => {
+        const row = `
+            <tr>
+                <td>${item.name}</td>
+                <td class="text-right">${item.price}</td>
+            </tr>
+        `;
+        tableBody.innerHTML += row;
+    });
+
+    // Update Link WA
+    const message = `Halo BAJM, saya tertarik dengan layanan *${data.title}*. Bisa info jadwal kosong?`;
+    document.getElementById('modal-wa-link').href = `https://wa.me/6287723477387?text=${encodeURIComponent(message)}`;
+
+    // Tampilkan Modal
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Matikan scroll body belakang
+}
+
+// 3. Fungsi Tutup Modal
+function closeServiceModal() {
+    const modal = document.getElementById('service-popup');
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto'; // Hidupkan scroll body
+}
+
+// 4. Tutup Modal saat klik area luar (Overlay)
+document.getElementById('service-popup').addEventListener('click', function (e) {
+    if (e.target === this) {
+        closeServiceModal();
+    }
+});

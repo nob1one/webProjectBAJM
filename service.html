@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Kami - Brader Alby Jaya Motor</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="icon" type="image/png" href="img/logo only.png">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <img src="img/logo only.png" alt="Logo BAJM" class="nav__logo-img">
+                Brader Alby <br class="tag-break"> Jaya Motor
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                    <li class="nav__item nav__dropdown">
+                        <a href="#" class="nav__link nav__dropdown-link">
+                            About US <i class='bx bx-chevron-down nav__dropdown-icon'></i>
+                        </a>
+                        <ul class="nav__dropdown-menu">
+                            <li class="nav__dropdown-item"><a href="index.html#about" class="nav__link">Profile</a></li>
+                            <li class="nav__dropdown-item"><a href="about.html" class="nav__link">Visi Misi</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav__item nav__dropdown">
+                        <a href="#" class="nav__link nav__dropdown-link active-link">
+                            Layanan <i class='bx bx-chevron-down nav__dropdown-icon'></i>
+                        </a>
+                        <ul class="nav__dropdown-menu">
+                            <li class="nav__dropdown-item"><a href="reseller.html" class="nav__link">Reseller</a></li>
+                            <li class="nav__dropdown-item"><a href="event.html" class="nav__link">Event & Promo</a></li>
+                            <li class="nav__dropdown-item"><a href="service.html" class="nav__link">Service</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav__item"><a href="index.html#location" class="nav__link">Contact Us</a></li>
+                    <li class="nav__item"><a href="index.html#branch" class="nav__link">Cabang</a></li>
+                </ul>
+
+                <div class="nav__close" id="nav-close">
+                    <i class='bx bx-x'></i>
+                </div>
+            </div>
+            <div class="nav__toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="page-header">
+            <div class="page-header__container container">
+                <h1 class="page-header__title reveal-fade">Layanan Kami</h1>
+                <p class="page-header__subtitle reveal-fade" data-delay="200">Perawatan Profesional untuk Kendaraan Anda
+                </p>
+            </div>
+        </section>
+
+        <div class="page-content">
+            <section class="service section" id="service-list">
+                <div class="container">
+                    <div class="service__grid reveal-fade">
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-wrench'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Tune Up / Servis Berkala</h3>
+                                    <span class="service-card__price">Estimasi: 45 Menit</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('tuneup')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-droplet'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Ganti Oli Mesin & Gardan</h3>
+                                    <span class="service-card__price">Estimasi: 15 Menit</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('oli')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-cog'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Servis & Upgrade CVT</h3>
+                                    <span class="service-card__price">Estimasi: 1 Jam</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('cvt')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-disc'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Servis Pengereman</h3>
+                                    <span class="service-card__price">Estimasi: 30 Menit</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('rem')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-car-mechanic'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Servis Berat / Turun Mesin</h3>
+                                    <span class="service-card__price">Waktu: Kondisional</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('mesin')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-component'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Pemasangan Sparepart</h3>
+                                    <span class="service-card__price">Gratis / Berbayar*</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('part')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-chat'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Konsultasi Mekanik</h3>
+                                    <span class="service-card__price">Gratis</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('konsul')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                        <article class="service-card">
+                            <div class="service-card__content">
+                                <div class="service-card__icon-box"><i class='bx bxs-home-heart'></i></div>
+                                <div class="service-card__info">
+                                    <h3 class="service-card__title">Layanan Mekanik Visit</h3>
+                                    <span class="service-card__price">Hubungi Admin</span>
+                                </div>
+                            </div>
+                            <button class="service-card__button" onclick="openServiceModal('visit')">
+                                Detail & Estimasi Harga <i class='bx bx-right-arrow-alt'></i>
+                            </button>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+            <div id="service-popup" class="service-modal">
+                <div class="service-modal__container">
+
+                    <div class="service-modal__header">
+                        <h3 id="modal-service-title">Nama Layanan</h3>
+                        <button class="service-modal__close" onclick="closeServiceModal()">
+                            <i class='bx bx-x'></i>
+                        </button>
+                    </div>
+
+                    <div class="service-modal__body">
+                        <div class="service-modal__img-wrapper">
+                            <img id="modal-service-img" src="" alt="Foto Service">
+                        </div>
+
+                        <div class="service-modal__section">
+                            <h4>Deskripsi Pengerjaan:</h4>
+                            <p id="modal-service-desc">Keterangan pengerjaan...</p>
+                        </div>
+
+                        <div class="service-modal__section">
+                            <h4>Estimasi Bahan & Harga:</h4>
+                            <table class="price-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item / Jasa</th>
+                                        <th class="text-right">Harga Satuan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modal-service-table">
+                                </tbody>
+                            </table>
+                            <p class="service-modal__note">*Harga dapat berubah sewaktu-waktu tergantung tipe motor dan
+                                merek part yang dipilih.</p>
+                        </div>
+                    </div>
+
+                    <div class="service-modal__footer">
+                        <a id="modal-wa-link" href="#" target="_blank" class="button button--primary button--block">
+                            <i class='bx bxl-whatsapp'></i> Konsultasi & Booking
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container container grid">
+            <div class="footer__content grid">
+                <div>
+                    <a href="index.html" class="footer__logo">
+                        <img src="img/logo only.png" alt="Logo BAJM" class="footer__logo-img">
+                        Brader Alby Jaya Motor
+                    </a>
+                    <p class="footer__description">Layanan Terpercaya Suku Cadang Motor</p>
+                </div>
+                <div>
+                    <h3 class="footer__title">Quick Links</h3>
+                    <ul class="footer__links">
+                        <li><a href="index.html" class="footer__link">Beranda</a></li>
+                        <li class="footer__dropdown">
+                            <span class="footer__link footer__dropdown-link">
+                                Tentang Kami <i class='bx bx-chevron-down footer__dropdown-icon'></i>
+                            </span>
+                            <ul class="footer__sub-links">
+                                <li><a href="index.html#about" class="footer__link">Profil</a></li>
+                                <li><a href="about.html" class="footer__link">Visi Misi</a></li>
+                            </ul>
+                        </li>
+                        <li class="footer__dropdown">
+                            <span class="footer__link footer__dropdown-link">
+                                Layanan <i class='bx bx-chevron-down footer__dropdown-icon'></i>
+                            </span>
+                            <ul class="footer__sub-links">
+                                <li><a href="event.html" class="footer__link">Event & Promo</a></li>
+                                <li><a href="reseller.html" class="footer__link">Reseller</a></li>
+                                <li><a href="service.html" class="footer__link">Service</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="index.html#location" class="footer__link">Kontak</a></li>
+                        <li><a href="index.html#branch" class="footer__link">Cabang</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer__title">Kontak</h3>
+                    <ul class="footer__links">
+                        <li>Jl. Perintis Kemerdekaan, Sambongjaya, Kec. Mangkubumi, Kab. Tasikmalaya, Jawa Barat</li>
+                        <li><br><a href="https://wa.me/6287723477387">+6287723477387 (Admin Toko)</a></li>
+                        <li><br>jayamotortasik@gmail.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer__title">Sosial Media</h3>
+                    <div class="footer__social">
+                        <a href="https://www.instagram.com/braderalbyjayamotortasik/" target="_blank"
+                            class="footer__social-link"><i class='bx bxl-instagram-alt'></i></a>
+                        <a href="https://www.tiktok.com/@jayamotortasikmalaya" target="_blank"
+                            class="footer__social-link"><i class='bx bxl-tiktok'></i></a>
+                        <a href="https://wa.me/6287723477387" target="_blank" class="footer__social-link"><i
+                                class='bx bxl-whatsapp'></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="footer__copy">
+            © <span id="footer-year"></span> Brader Alby Jaya Motor. All rights reserved.
+        </span>
+    </footer>
+
+    <a href="#" class="scrollup" id="scroll-up"><i class='bx bx-up-arrow-alt scrollup__icon'></i></a>
+    <script src="script.js"></script>
+</body>
+
+</html>
