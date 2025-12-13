@@ -1498,7 +1498,7 @@ button {
 
 /* ------------------------------------------ */
 .page-header {
-    height: 35vh;
+    height: 30vh;
     min-height: 250px;
     background-color: var(--navy-color);
     display: flex;
@@ -1524,6 +1524,7 @@ button {
 .page-header__container {
     position: relative;
     z-index: 2;
+    margin-top: 5rem;
 }
 
 .page-header__title {
@@ -3119,23 +3120,29 @@ textarea.contact__form-input {
     }
 }
 
-/* ==================== RESELLER PAGE STYLES ==================== */
+/* ==========================================================================
+    RESELLER PAGE STYLES (TOTAL REVAMP)
+    ========================================================================== */
 
-/* --- HERO SECTION --- */
+/* --- 1. RESELLER HERO SECTION --- */
 .reseller-hero {
     padding-top: 3rem;
-    /* Lebih tinggi karena navbar fixed */
-    padding-bottom: 4rem;
-    background-color: var(--body-color);
+    /* Jarak dari navbar */
+    padding-bottom: 3rem;
+    background: linear-gradient(to bottom, var(--body-color), #fff);
 }
 
 .reseller-hero__container {
-    display: flex;
-    margin: auto;
-    padding: 0 2rem;
+    display: grid;
     gap: 3rem;
     align-items: center;
 }
+
+.reseller-hero__image {
+    max-width: 420px;
+    margin-left: auto;
+}
+
 
 @media screen and (min-width: 992px) {
     .reseller-hero__container {
@@ -3146,94 +3153,134 @@ textarea.contact__form-input {
 
 .reseller-hero__badge {
     display: inline-block;
-    background-color: rgba(223, 193, 165, 0.2);
+    background-color: rgba(223, 193, 165, 0.15);
     color: var(--navy-color);
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 1.25rem;
     border-radius: 50px;
     font-weight: var(--font-bold);
     font-size: var(--small-font-size);
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
     border: 1px solid var(--gold-color);
+    letter-spacing: 0.5px;
 }
 
 .reseller-hero__title {
     font-size: var(--h1-font-size);
     color: var(--navy-color);
-    line-height: 1.2;
-    margin-bottom: 1rem;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+}
+
+.reseller-hero__title span {
+    position: relative;
+    z-index: 1;
+}
+
+.reseller-hero__title span::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background-color: var(--beige-color);
+    z-index: -1;
+    opacity: 0.6;
 }
 
 .reseller-hero__desc {
     color: var(--text-color-light);
-    margin-bottom: 2rem;
-    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+    font-size: 1.05rem;
 }
 
 .reseller-hero__stats {
     display: flex;
-    gap: 2rem;
+    gap: 2.5rem;
     margin-bottom: 2.5rem;
-}
-
-.reseller-hero__image {
-    width: 600px;
+    border-left: 4px solid var(--gold-color);
+    padding-left: 1.5rem;
 }
 
 .stat-item h3 {
     font-size: 1.75rem;
     color: var(--navy-color);
-    margin-bottom: 0;
+    margin-bottom: 0.25rem;
 }
 
 .stat-item p {
     font-size: var(--small-font-size);
     color: var(--text-color-light);
+    font-weight: var(--font-medium);
 }
 
 .hero-img-rounded {
-    border-radius: 20px 0 20px 0;
-    box-shadow: -10px 10px 0 var(--gold-color);
     width: 100%;
+    border-radius: 2rem 0 2rem 0;
+    box-shadow: -15px 15px 0 var(--gold-color), 0 10px 30px rgba(0, 0, 0, 0.1);
     object-fit: cover;
+    transition: transform 0.3s ease;
 }
 
-/* --- ICON BOX DI KEUNTUNGAN --- */
+.hero-img-rounded:hover {
+    transform: translateY(-5px);
+}
+
+/* --- 2. KEUNTUNGAN SECTION (ICONS) --- */
+.unggulan__card {
+    background-color: var(--white-color);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    text-align: left;
+    /* Ubah jadi rata kiri agar lebih formal */
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+}
+
+.unggulan__card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-color: var(--gold-color);
+}
+
 .icon-box-reseller {
     width: 60px;
     height: 60px;
-    background-color: var(--white-color);
-    border-radius: 50%;
+    background-color: var(--navy-color);
+    /* Ubah background jadi Navy */
+    border-radius: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 1rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
     font-size: 1.75rem;
     color: var(--gold-color);
+    /* Icon jadi Emas */
 }
 
-.bg-light {
-    background-color: #00032B;
-    opacity: 50%;
-}
-
-/* --- PRICING CARDS --- */
+/* --- 3. PRICING / PAKET USAHA --- */
 .pricing__container {
     gap: 2rem;
-    margin-top: 2rem;
+    margin-top: 3rem;
+}
+
+#paket-usaha{
+    background-color: white;
 }
 
 @media screen and (min-width: 768px) {
     .pricing__container {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 .pricing__card {
     background-color: var(--white-color);
     border: 1px solid var(--beige-color);
-    border-radius: 1rem;
-    padding: 2rem;
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
     position: relative;
     transition: transform 0.3s, box-shadow 0.3s;
     display: flex;
@@ -3242,176 +3289,361 @@ textarea.contact__form-input {
 
 .pricing__card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 10px 30px rgba(0, 3, 43, 0.1);
-    border-color: var(--gold-color);
+    box-shadow: 0 20px 40px rgba(0, 3, 43, 0.1);
 }
 
+/* Kartu Aktif / Paling Laris */
 .pricing__card-active {
     border: 2px solid var(--gold-color);
-    background-color: #fffbf5;
-    /* Cream sangat muda */
+    background: linear-gradient(to bottom right, #fff, #fffbf5);
+    transform: scale(1.05);
+    /* Sedikit lebih besar */
+    z-index: 2;
+    box-shadow: 0 15px 30px rgba(223, 193, 165, 0.2);
+}
+
+.pricing__card-active:hover {
+    transform: scale(1.05) translateY(-10px);
 }
 
 .pricing__badge {
     position: absolute;
-    top: -12px;
-    right: 20px;
+    top: -15px;
+    right: 50%;
+    transform: translateX(50%);
     background-color: var(--navy-color);
     color: var(--gold-color);
-    padding: 0.25rem 1rem;
-    border-radius: 20px;
-    font-size: 0.75rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
     font-weight: var(--font-bold);
     text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .pricing__header {
     text-align: center;
     margin-bottom: 2rem;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px dashed var(--beige-color);
     padding-bottom: 1.5rem;
 }
 
 .pricing__subtitle {
     display: block;
-    font-size: var(--h3-font-size);
-    color: var(--gold-color);
+    font-size: 1rem;
+    color: var(--text-color-light);
     margin-bottom: 0.5rem;
 }
 
 .pricing__title {
-    font-size: 1.75rem;
+    font-size: 2rem;
     color: var(--navy-color);
     margin-bottom: 0.5rem;
-}
-
-.pricing__desc {
-    font-size: var(--small-font-size);
-    color: var(--text-color-light);
-}
-
-.pricing__list {
-    list-style: none;
-    margin-bottom: 2rem;
-    flex-grow: 1;
+    font-weight: var(--font-bold);
 }
 
 .pricing__list li {
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: var(--small-font-size);
+    align-items: flex-start;
+    /* Icon di atas jika teks panjang */
+    gap: 0.75rem;
+    font-size: 0.95rem;
     color: var(--text-color);
+    line-height: 1.5;
 }
 
 .pricing__list li i {
     color: var(--gold-color);
     font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 2px;
 }
 
-.pricing__actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
 
-.button.small {
-    font-size: 0.8rem;
-    padding: 0.5rem;
-}
+/* ==========================================================================
+   4. MODAL & FORM STYLE (THE BIG UPDATE)
+   ========================================================================== */
 
-/* --- MODAL FORM --- */
+/* Background Overlay */
 .reseller-modal {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 3, 43, 0.8);
-    z-index: 3000;
-    display: flex;
+    background-color: rgba(0, 3, 43, 0.85);
+    /* Navy Gelap Transparan */
+    backdrop-filter: blur(5px);
+    /* Efek Blur Kekinian */
+    display: none;
+    /* JS akan mengubah ini jadi flex */
     justify-content: center;
     align-items: center;
+    /* Vertikal Center */
+    z-index: 2000;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s;
+    transition: all 0.4s ease;
     padding: 1rem;
 }
 
 .reseller-modal.active {
+    display: flex;
     opacity: 1;
     visibility: visible;
 }
 
+/* Modal Content Box */
 .reseller-modal__content {
     background-color: var(--white-color);
     width: 100%;
     max-width: 500px;
+    /* Default Mobile */
     border-radius: 1rem;
     padding: 2rem;
     position: relative;
     max-height: 90vh;
+    /* Agar bisa discroll jika layar pendek */
     overflow-y: auto;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    transform: translateY(20px);
-    transition: transform 0.3s;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transform: translateY(30px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Efek mantul dikit */
 }
 
+/* Animasi masuk */
 .reseller-modal.active .reseller-modal__content {
     transform: translateY(0);
 }
 
+/* Desktop Width */
+@media screen and (min-width: 768px) {
+    .reseller-modal__content.content-wide {
+        max-width: 850px;
+        /* Lebih lebar untuk 2 kolom */
+        padding: 2.5rem 3rem;
+    }
+}
+
+/* Close Button */
 .reseller-modal__close {
     position: absolute;
-    top: 1rem;
+    top: 1.5rem;
     right: 1.5rem;
-    font-size: 2rem;
-    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    background-color: #f3f4f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
     color: var(--text-color-light);
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
-.reseller-modal__header {
-    text-align: center;
-    margin-bottom: 1.5rem;
+.reseller-modal__close:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+    transform: rotate(90deg);
 }
 
-.reseller-form .form-group {
-    margin-bottom: 1rem;
-}
-
-.reseller-form label {
-    display: block;
-    margin-bottom: 0.25rem;
-    font-weight: var(--font-medium);
+/* Header Text */
+.reseller-modal__header h3 {
+    font-size: 1.5rem;
     color: var(--navy-color);
-    font-size: var(--small-font-size);
+    margin-bottom: 0.5rem;
 }
 
-.reseller-form input,
-.reseller-form textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid var(--beige-color);
-    border-radius: 0.5rem;
-    font-family: var(--body-font);
+.reseller-modal__header p {
+    color: var(--text-color-light);
+    font-size: 0.95rem;
 }
 
-.reseller-form input:focus,
-.reseller-form textarea:focus {
-    outline: none;
-    border-color: var(--gold-color);
-}
+/* --- FORM ELEMENTS STYLING --- */
 
-.grid-2 {
+/* Grid Layout */
+.form-grid-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media screen and (min-width: 768px) {
+    .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+}
+
+/* Section Title with Line */
+.form-section-title {
+    font-family: var(--title-font);
+    font-size: 1rem;
+    color: var(--navy-color);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 2rem 0 1.25rem 0;
+    display: flex;
+    align-items: center;
     gap: 1rem;
 }
 
-.form-note {
-    font-size: 0.7rem;
-    color: #888;
-    text-align: center;
-    margin-top: 1rem;
+.form-section-title::after {
+    content: '';
+    flex-grow: 1;
+    height: 1px;
+    background-color: var(--beige-color);
+}
+
+/* Inputs & Selects */
+.reseller-modal__content input[type="text"],
+.reseller-modal__content input[type="tel"],
+.reseller-modal__content input[type="email"],
+.reseller-modal__content input[type="date"],
+.reseller-modal__content textarea,
+.reseller-modal__content select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-family: var(--body-font);
+    font-size: 0.95rem;
+    background-color: #f9fafb;
+    color: var(--navy-color);
+    transition: all 0.3s ease;
+}
+
+.reseller-modal__content input:focus,
+.reseller-modal__content textarea:focus,
+.reseller-modal__content select:focus {
+    outline: none;
+    border-color: var(--gold-color);
+    background-color: var(--white-color);
+    box-shadow: 0 0 0 4px rgba(223, 193, 165, 0.15);
+    /* Glow Effect */
+}
+
+/* Labels */
+.form-group label {
+    display: block;
+    font-weight: var(--font-medium);
+    color: var(--navy-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Helper Text */
+.text-danger {
+    color: #ef4444;
+}
+
+.form-text {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+/* --- CHECKBOX PILLS (STYLE ALA STARTUP) --- */
+.checkbox-group-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* 1. Sembunyikan Checkbox Asli */
+.checkbox-pill input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 2. Styling Label sebagai Tombol */
+.checkbox-pill {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    background-color: var(--white-color);
+    border: 1px solid var(--beige-color);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: var(--font-medium);
+    user-select: none;
+}
+
+/* 3. Efek Hover */
+.checkbox-pill:hover {
+    border-color: var(--gold-color);
+    background-color: #fffbf5;
+    transform: translateY(-2px);
+}
+
+/* 4. Efek Checked (Aktif) */
+/* Menggunakan selector :has() untuk browser modern */
+.checkbox-pill:has(input:checked) {
+    background-color: var(--navy-color);
+    color: var(--gold-color);
+    border-color: var(--navy-color);
+    box-shadow: 0 4px 6px rgba(0, 3, 43, 0.2);
+}
+
+/* Fallback untuk browser lama (jika :has tidak support) */
+/* Pastikan di HTML strukturnya: <input> <label> jika ingin support legacy tanpa JS */
+/* Tapi kode :has sudah support 90%+ browser modern sekarang */
+
+/* Agreement Checkbox */
+.form-check {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: #f9fafb;
+    border-radius: 0.5rem;
+}
+
+.form-check-input {
+    width: 20px !important;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--navy-color);
+    cursor: pointer;
+}
+
+/* Submit Button Customization */
+#btnSubmit {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 20px rgba(223, 193, 165, 0.3);
+}
+
+#btnSubmit:hover {
+    box-shadow: 0 15px 25px rgba(223, 193, 165, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Scrollbar di Modal */
+.reseller-modal__content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.reseller-modal__content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.reseller-modal__content::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+.reseller-modal__content::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-color);
 }

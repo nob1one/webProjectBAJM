@@ -35,6 +35,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // 6. Inisialisasi Animasi Scroll (AOS-style)
     initAnimateOnScroll();
 
+    // 10. Inisialisasi Mitra Slider (BARU)
+    initMitraSlider();
+
+    // 11. Panggil fungsi form reseller yang baru
+    initResellerForm();
+
+
     // 7. Inisialisasi Scrollspy (Highlight Nav Link)
     // Disesuaikan untuk halaman non-index
     if (document.body.contains(document.getElementById('home'))) {
@@ -904,110 +911,101 @@ function initCareerModal() {
     });
 }
 
-/* ==================== RESELLER MODAL & FORM LOGIC ==================== */
+/* ==================== 14. LOGIKA FORM RESELLER (PERBAIKAN PILIHAN OTOMATIS) ==================== */
+function initResellerForm() {
+    const modal = document.getElementById('resellerModal');
+    const form = document.getElementById('resellerForm');
+    const submitBtn = document.getElementById('btnSubmit');
+    const paketSelect = document.getElementById('paketSelect'); // Ambil elemen dropdown
 
-// 1. Variable & Elements
-const resellerModal = document.getElementById('resellerModal');
-const selectedPackageInput = document.getElementById('selectedPackage');
-const fileInput = document.getElementById('fileUpload');
+    // Jika elemen vital tidak ditemukan, hentikan fungsi
+    if (!modal || !form || !submitBtn) return;
 
-// 2. Fungsi Buka Modal
-function openResellerModal(packageName) {
-    if (!resellerModal) return;
+    // --- 1. DEFINISI FUNGSI GLOBAL (Agar bisa dipanggil dari onclick HTML) ---
+    // Kita tempelkan ke 'window' agar bisa dibaca oleh onclick="openResellerModal(...)" di HTML
+    window.openResellerModal = function (jenisPaket) {
+        // Buka Modal
+        modal.classList.add('active');
 
-    // Set nilai paket di input hidden
-    if (selectedPackageInput) {
-        selectedPackageInput.value = packageName;
-    }
+        // Logika Otomatis Pilih Dropdown
+        if (paketSelect) {
+            // Reset dulu ke default
+            paketSelect.value = 'Umum';
 
-    // Tampilkan Modal
-    resellerModal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Stop scroll
-}
+            // Cocokkan parameter dari tombol dengan value <option> di HTML
+            if (jenisPaket === 'Paket 50 Juta') {
+                paketSelect.value = 'Paket 50 Juta';
+            } else if (jenisPaket === 'Paket 60 Juta') {
+                paketSelect.value = 'Paket 60';
+            } else {
+                paketSelect.value = 'Umum';
+            }
+        }
+    };
 
-// 3. Fungsi Tutup Modal
-function closeResellerModal() {
-    if (!resellerModal) return;
-    resellerModal.classList.remove('active');
-    document.body.style.overflow = 'auto'; // Resume scroll
-}
+    // --- 2. LOGIKA TUTUP MODAL ---
+    // Fungsi Tutup Modal Internal
+    const closeResellerModal = () => {
+        modal.classList.remove('active');
+    };
 
-// 4. Tutup jika klik di luar area konten
-if (resellerModal) {
-    resellerModal.addEventListener('click', (e) => {
-        if (e.target === resellerModal) {
+    // Expose fungsi close ke global juga (untuk tombol X di HTML)
+    window.closeResellerModal = closeResellerModal;
+
+    // Tutup saat klik area gelap (Overlay)
+    modal.addEventListener('click', (e) => {
+        if (e.target.classList.contains('reseller-modal')) {
             closeResellerModal();
         }
     });
-}
 
-// 5. Handle File Upload (Convert to Base64)
-if (fileInput) {
-    fileInput.addEventListener('change', function () {
-        const file = this.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                // Simpan data base64 ke input hidden
-                document.getElementById('fileData').value = e.target.result.split(',')[1]; // Ambil data setelah koma
-                document.getElementById('fileName').value = file.name;
-                document.getElementById('mimeType').value = file.type;
-            };
-            reader.readAsDataURL(file);
-        }
-    });
-}
-
-// 6. Handle Form Submit (AJAX to Google Apps Script)
-const resellerForm = document.getElementById('resellerForm');
-if (resellerForm) {
-    resellerForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const btnSubmit = document.getElementById('btnSubmit');
-        const btnText = document.getElementById('btnText');
+    // --- 3. LOGIKA SUBMIT FORM KE PHP (DATABASE) ---
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // Mencegah reload halaman
 
         // Ubah tombol jadi loading
-        const originalText = btnText.innerText;
-        btnText.innerText = 'Mengirim...';
-        btnSubmit.disabled = true;
+        const originalText = document.getElementById('btnText') ? document.getElementById('btnText').innerText : 'Kirim';
+        submitBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Mengirim Data...";
+        submitBtn.disabled = true;
 
-        // Ambil Data Form
-        const formData = new FormData(resellerForm);
-        const data = Object.fromEntries(formData.entries());
+        // Siapkan Data Form
+        const formData = new FormData(this);
 
-        // --- URL GOOGLE APPS SCRIPT ANDA ---
-        // GANTI URL INI NANTI SETELAH DEPLOY SCRIPT (Langkah 4)
-        const SCRIPT_URL = 'URL_DEPLOYMENT_GOOGLE_APPS_SCRIPT_ANDA';
-
-        fetch(SCRIPT_URL, {
+        // Kirim ke Backend PHP
+        fetch('process_reseller.php', {
             method: 'POST',
-            body: JSON.stringify(data), // Kirim sebagai JSON string
-            mode: 'no-cors' // Penting agar tidak kena blokir browser
+            body: formData
         })
-            .then(() => {
-                // Berhasil (Karena no-cors, kita asumsikan berhasil jika tidak error)
-                alert('Pendaftaran Berhasil! Anda akan diarahkan ke WhatsApp Admin.');
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // --- JIKA SUKSES ---
+                    const namaPemilik = formData.get('nama_pemilik');
+                    const namaBengkel = formData.get('nama_bengkel');
+                    const kota = formData.get('kota_kabupaten');
+                    const adminNumber = "6282217926707"; // Ganti No WA Admin di sini
 
-                // Format Pesan WA
-                const waMessage = `Halo Admin BAJM, saya *${data.nama}* dari *${data.kota}* sudah mengisi form reseller.\n\nPaket: ${data.package}\nKebutuhan: ${data.kebutuhan}\n\nMohon dicek datanya. Terima kasih.`;
+                    const textMessage = `Halo Admin BAJM.\n\nSaya *${namaPemilik}* pemilik bengkel *${namaBengkel}* di *${kota}*.\n\nSaya sudah melengkapi formulir pendaftaran mitra di website. Mohon dicek datanya. Terima kasih.`;
+                    const waLink = `https://wa.me/${adminNumber}?text=${encodeURIComponent(textMessage)}`;
 
-                const waLink = `https://wa.me/6287723477387?text=${encodeURIComponent(waMessage)}`;
+                    alert("Pendaftaran berhasil! Anda akan dialihkan ke WhatsApp Admin.");
+                    window.open(waLink, '_blank');
 
-                // Redirect ke WA
-                window.location.href = waLink;
-
-                // Reset Form
-                resellerForm.reset();
-                closeResellerModal();
+                    form.reset();
+                    closeResellerModal();
+                } else {
+                    // --- JIKA ERROR ---
+                    alert('Gagal menyimpan data: ' + (data.message || 'Unknown error'));
+                }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('Terjadi kesalahan. Silakan coba lagi atau hubungi admin via WA manual.');
+                alert('Terjadi kesalahan jaringan atau server.');
             })
             .finally(() => {
-                btnText.innerText = originalText;
-                btnSubmit.disabled = false;
+                // Kembalikan tombol seperti semula
+                submitBtn.innerHTML = `<span id="btnText">${originalText}</span> <i class='bx bx-paper-plane'></i>`;
+                submitBtn.disabled = false;
             });
     });
 }

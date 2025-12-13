@@ -51,7 +51,7 @@
                         </div>
                     </div>
 
-                    <button class="button button--primary reveal-up" onclick="openResellerModal('Umum')" data-delay="400">
+                    <button class="button button--primary reveal-up" onclick="openResellerModal('Umum')" data-delay="400" id="btn-daftar-reseller">
                         Daftar Jadi Mitra <i class='bx bx-right-arrow-alt'></i>
                     </button>
                 </div>
@@ -118,7 +118,7 @@
                             <a href="LINK_GOOGLE_DRIVE_50JT_DISINI" target="_blank" class="button button--link small">
                                 <i class='bx bxs-download'></i> Download List Detail
                             </a>
-                            <button class="button button--primary button--block" onclick="openResellerModal('Paket 50 Juta')">
+                            <button class="button button--primary button--block" onclick="openResellerModal('Paket 50 Juta')" id="resellermodalpaket">
                                 Pilih Paket Ini
                             </button>
                         </div>
@@ -148,80 +148,164 @@
                         </div>
                     </div>
 
-                    <div class="pricing__card reveal-up" data-delay="300">
-                        <div class="pricing__header">
-                            <span class="pricing__subtitle">Professional</span>
-                            <h3 class="pricing__title">Rp 80 Juta+</h3>
-                            <p class="pricing__desc">Stok penuh siap grand opening.</p>
-                        </div>
-                        <ul class="pricing__list">
-                            <li><i class='bx bx-check'></i> Stok Ban & Oli Komplit</li>
-                            <li><i class='bx bx-check'></i> Part Modifikasi (Shock/Master Rem)</li>
-                            <li><i class='bx bx-check'></i> Body Part & Aksesoris</li>
-                            <li><i class='bx bx-check'></i> Kelistrikan & Aki</li>
-                            <li><i class='bx bx-check'></i> <b>Bonus:</b> Neon Box & Branding</li>
-                        </ul>
-                        <div class="pricing__actions">
-                            <a href="LINK_GOOGLE_DRIVE_80JT_DISINI" target="_blank" class="button button--link small">
-                                <i class='bx bxs-download'></i> Download List Detail
-                            </a>
-                            <button class="button button--primary button--block" onclick="openResellerModal('Paket 80 Juta+')">
-                                Pilih Paket Ini
-                            </button>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
     </main>
 
     <div class="reseller-modal" id="resellerModal">
-        <div class="reseller-modal__content">
-            <span class="reseller-modal__close" onclick="closeResellerModal()">&times;</span>
+        <div class="reseller-modal__content content-wide"> <span class="reseller-modal__close" onclick="closeResellerModal()">&times;</span>
 
-            <div class="reseller-modal__header">
-                <h3>Formulir Mitra Reseller</h3>
-                <p>Silakan isi data diri Anda. Data akan tersimpan aman.</p>
+            <div class="reseller-modal__header mb-2">
+                <h3>Formulir Registrasi Mitra Bengkel</h3>
+                <p>Lengkapi data bengkel Anda untuk validasi kemitraan.</p>
             </div>
 
-            <form id="resellerForm" class="reseller-form">
-                <input type="hidden" id="selectedPackage" name="package" value="">
-
-                <div class="form-group">
-                    <label>Nama Lengkap / Nama Bengkel</label>
-                    <input type="text" name="nama" required placeholder="Contoh: Budi (Bengkel Maju Jaya)">
+            <form id="resellerForm">
+                <div class="form-group" style="background: #f0f4f8; padding: 10px; border-radius: 8px; border: 1px dashed #ccc;">
+                    <label style="color: #003049; font-weight: bold;">Paket Kemitraan Pilihan:</label>
+                    <select name="paket_usaha" id="paketSelect" class="form-control" style="width: 100%; padding: 8px; margin-top: 5px;">
+                        <option value="Umum">-- Saya Ingin Konsultasi Dulu --</option>
+                        <option value="Paket Starter (50 Juta)">Paket Starter (50 Juta)</option>
+                        <option value="Paket Growing (60 Juta)">Paket Growing (60 Juta)</option>
+                    </select>
+                    <small class="text-muted">*Anda bisa mengubah pilihan ini jika ragu.</small>
                 </div>
-
-                <div class="form-group grid-2">
-                    <div>
-                        <label>No. WhatsApp</label>
-                        <input type="tel" name="whatsapp" required placeholder="0812xxxx">
+                <div class="form-section-title">Data Pemilik & Kontak</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Lengkap Pemilik <span class="text-danger">*</span></label>
+                        <input type="text" name="nama_pemilik" required placeholder="Sesuai KTP">
                     </div>
-                    <div>
-                        <label>Kota Domisili</label>
-                        <input type="text" name="kota" required placeholder="Tasikmalaya">
+                    <div class="form-group">
+                        <label>No. WhatsApp Aktif <span class="text-danger">*</span></label>
+                        <input type="tel" name="no_wa" required placeholder="Contoh: 0812xxxx">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Email (Opsional)</label>
+                    <input type="email" name="email" placeholder="email@bengkelanda.com">
+                </div>
+
+
+                <div class="form-section-title mt-2">Profil Bengkel</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Bengkel <span class="text-danger">*</span></label>
+                        <input type="text" name="nama_bengkel" required placeholder="Contoh: Bengkel Maju Jaya">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Berdiri Bengkel</label>
+                        <input type="date" name="tanggal_berdiri">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Kota / Kabupaten <span class="text-danger">*</span></label>
+                        <input type="text" name="kota_kabupaten" id="kota" required placeholder="Lokasi bengkel">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipe Bengkel <span class="text-danger">*</span></label>
+                        <select name="tipe_bengkel" required>
+                            <option value="">-- Pilih Tipe --</option>
+                            <option value="Bengkel Umum">Bengkel Umum</option>
+                            <option value="Bengkel Spesialis Matic">Spesialis Matic</option>
+                            <option value="Bengkel Spesialis Sport">Spesialis Motor Sport</option>
+                            <option value="Bengkel Restorasi/Custom">Restorasi / Custom</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Kebutuhan / Budget</label>
-                    <textarea name="kebutuhan" rows="3" placeholder="Ceritakan kebutuhan stok Anda atau budget yang tersedia (Misal: Saya butuh stok Ban dan Oli saja, budget 10jt)."></textarea>
+                    <label>Alamat Lengkap Bengkel <span class="text-danger">*</span></label>
+                    <textarea name="alamat_lengkap" rows="2" required placeholder="Nama jalan, RT/RW, Kelurahan, Kecamatan..."></textarea>
+                </div>
+
+
+                <div class="form-section-title mt-2">Detail Operasional</div>
+
+                <div class="form-group">
+                    <label class="mb-0-5">Tipe Kendaraan yang Ditangani (Bisa pilih > 1)</label>
+                    <div class="checkbox-group-container">
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="tipe_kendaraan[]" value="Matic"> Matic
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="tipe_kendaraan[]" value="Bebek/Cub"> Bebek (Cub)
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="tipe_kendaraan[]" value="Sport/Naked"> Sport / Naked
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="tipe_kendaraan[]" value="Trail/Offroad"> Trail
+                        </label>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Upload List Belanja (Opsional)</label>
-                    <p style="font-size:0.75rem; color:#666; margin-bottom:5px;">Punya catatan sendiri? Upload foto/excel list barang yang diinginkan.</p>
-                    <input type="file" id="fileUpload" name="file" accept=".pdf, .jpg, .jpeg, .png, .xlsx">
-                    <input type="hidden" name="fileData" id="fileData"> <input type="hidden" name="fileName" id="fileName">
-                    <input type="hidden" name="mimeType" id="mimeType">
+                    <label class="mb-0-5">Fokus Merek Pabrikan (Bisa pilih > 1)</label>
+                    <div class="checkbox-group-container">
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="merek_ditangani[]" value="Honda"> Honda
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="merek_ditangani[]" value="Yamaha"> Yamaha
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="merek_ditangani[]" value="Suzuki"> Suzuki
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="merek_ditangani[]" value="Kawasaki"> Kawasaki
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="merek_ditangani[]" value="Vespa/Piaggio"> Vespa
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="mb-0-5">Layanan Utama Bengkel (Bisa pilih > 1)</label>
+                    <div class="checkbox-group-container">
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="layanan_tersedia[]" value="Servis Ringan/Tuneup"> Servis Ringan
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="layanan_tersedia[]" value="Servis Besar/Turun Mesin"> Servis Besar
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="layanan_tersedia[]" value="Ganti Oli & Ban"> Ganti Oli & Ban
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="layanan_tersedia[]" value="Kelistrikan"> Kelistrikan
+                        </label>
+                        <label class="checkbox-pill">
+                            <input type="checkbox" name="layanan_tersedia[]" value="Modifikasi"> Modifikasi
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-grid-2 mt-2">
+                    <div class="form-group">
+                        <label>Catatan Kebutuhan Stok Awal</label>
+                        <textarea name="kebutuhan_stok" rows="2" placeholder="Misal: Butuh fokus di Ban dan Oli dulu..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kode Undangan (Jika ada)</label>
+                        <input type="text" name="kode_undangan" placeholder="Masukkan kode referral sales">
+                        <div class="form-text text-muted small mt-1">Kosongkan jika tidak ada.</div>
+                    </div>
+                </div>
+
+                <div class="form-check mt-2 mb-2">
+                    <input type="checkbox" class="form-check-input" id="agreement" required>
+                    <label class="form-check-label small" for="agreement">Saya menyatakan data di atas adalah benar dan bersedia mengikuti ketentuan kemitraan BAJM.</label>
                 </div>
 
                 <button type="submit" class="button button--primary button--block" id="btnSubmit">
-                    <span id="btnText">Kirim Pendaftaran</span>
-                    <i class='bx bx-send'></i>
+                    <span id="btnText">Ajukan Pendaftaran Mitra</span>
+                    <i class='bx bx-paper-plane'></i>
                 </button>
-                <p class="form-note">*Setelah kirim, Anda akan diarahkan ke WhatsApp Admin untuk konfirmasi.</p>
             </form>
         </div>
     </div>
