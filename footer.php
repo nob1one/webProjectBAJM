@@ -13,31 +13,33 @@
                 <h3 class="footer__title">Quick Links</h3>
                 <ul class="footer__links">
 
-                    <li><a href="index.html" class="footer__link">Beranda</a></li>
+                    <li><a href="index.html" class="footer__link">Home</a></li>
 
                     <li class="footer__dropdown">
                         <span class="footer__link footer__dropdown-link">
-                            Tentang Kami <i class='bx bx-chevron-down footer__dropdown-icon'></i>
+                            About Us <i class='bx bx-chevron-down footer__dropdown-icon'></i>
                         </span>
                         <ul class="footer__sub-links">
-                            <li><a href="#about" class="footer__link">Profil</a></li>
+                            <li><a href="about.php" class="footer__link">Profil</a></li>
                             <li><a href="about.html#visimisi" class="footer__link">Visi Misi</a></li>
+                            <li><a href="index.php#location" class="footer__link">Contac Us</a></li>
                         </ul>
                     </li>
 
                     <li class="footer__dropdown">
                         <span class="footer__link footer__dropdown-link">
-                            Layanan <i class='bx bx-chevron-down footer__dropdown-icon'></i>
+                            Info <i class='bx bx-chevron-down footer__dropdown-icon'></i>
                         </span>
                         <ul class="footer__sub-links">
-                            <li><a href="event.html" class="footer__link">Event & Promo</a></li>
-                            <li><a href="reseller.html" class="footer__link">Reseller</a></li>
-                            <li><a href="service.html" class="footer__link">Service</a></li>
+                            <li><a href="index.php#branch" class="footer__link">Cabang</a></li>
+                            <li><a href="event.php" class="footer__link">Event & Promo</a></li>
+                            <li><a href="karir.php" class="footer__link">karir</a></li>
                         </ul>
                     </li>
 
-                    <li><a href="#location" class="footer__link">Kontak</a></li>
-                    <li><a href="#branch" class="footer__link">Cabang</a></li>
+                    <li><a href="reseller.php" class="footer__link">Reseller</a></li>
+                    <li><a href="apparel.php" class="footer__link">Apparel</a></li>
+                    <li><a href="service.php" class="footer__link">Service</a></li>
                 </ul>
 
             </div>

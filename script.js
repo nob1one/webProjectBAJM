@@ -910,102 +910,104 @@ function initCareerModal() {
         if (e.target === modal) closeCareerModal();
     });
 }
-
-/* ==================== 14. LOGIKA FORM RESELLER (PERBAIKAN PILIHAN OTOMATIS) ==================== */
+/* ==================== 14. LOGIKA FORM RESELLER (LANGSUNG KE WA) ==================== */
 function initResellerForm() {
     const modal = document.getElementById('resellerModal');
     const form = document.getElementById('resellerForm');
     const submitBtn = document.getElementById('btnSubmit');
-    const paketSelect = document.getElementById('paketSelect'); // Ambil elemen dropdown
+    const paketSelect = document.getElementById('paketSelect');
 
     // Jika elemen vital tidak ditemukan, hentikan fungsi
     if (!modal || !form || !submitBtn) return;
 
-    // --- 1. DEFINISI FUNGSI GLOBAL (Agar bisa dipanggil dari onclick HTML) ---
-    // Kita tempelkan ke 'window' agar bisa dibaca oleh onclick="openResellerModal(...)" di HTML
+    // --- A. DEFINISI FUNGSI BUKA MODAL ---
     window.openResellerModal = function (jenisPaket) {
-        // Buka Modal
         modal.classList.add('active');
-
-        // Logika Otomatis Pilih Dropdown
         if (paketSelect) {
-            // Reset dulu ke default
-            paketSelect.value = 'Umum';
-
-            // Cocokkan parameter dari tombol dengan value <option> di HTML
+            paketSelect.value = 'Umum'; // Default
             if (jenisPaket === 'Paket 50 Juta') {
-                paketSelect.value = 'Paket 50 Juta';
+                paketSelect.value = 'Paket Starter (50 Juta)';
             } else if (jenisPaket === 'Paket 60 Juta') {
-                paketSelect.value = 'Paket 60';
-            } else {
-                paketSelect.value = 'Umum';
+                paketSelect.value = 'Paket Growing (60 Juta)';
             }
         }
     };
 
-    // --- 2. LOGIKA TUTUP MODAL ---
-    // Fungsi Tutup Modal Internal
-    const closeResellerModal = () => {
+    // --- B. DEFINISI FUNGSI TUTUP MODAL ---
+    window.closeResellerModal = function () {
         modal.classList.remove('active');
     };
-
-    // Expose fungsi close ke global juga (untuk tombol X di HTML)
-    window.closeResellerModal = closeResellerModal;
 
     // Tutup saat klik area gelap (Overlay)
     modal.addEventListener('click', (e) => {
         if (e.target.classList.contains('reseller-modal')) {
-            closeResellerModal();
+            window.closeResellerModal();
         }
     });
 
-    // --- 3. LOGIKA SUBMIT FORM KE PHP (DATABASE) ---
+    // --- C. LOGIKA SUBMIT FORM KE WHATSAPP ---
     form.addEventListener('submit', function (e) {
         e.preventDefault(); // Mencegah reload halaman
 
-        // Ubah tombol jadi loading
+        // 1. Ubah tombol jadi loading sebentar
         const originalText = document.getElementById('btnText') ? document.getElementById('btnText').innerText : 'Kirim';
-        submitBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Mengirim Data...";
+        submitBtn.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Memproses...";
         submitBtn.disabled = true;
 
-        // Siapkan Data Form
+        // 2. Ambil Data Form
         const formData = new FormData(this);
 
-        // Kirim ke Backend PHP
-        fetch('process_reseller.php', {
-            method: 'POST',
-            body: formData
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    // --- JIKA SUKSES ---
-                    const namaPemilik = formData.get('nama_pemilik');
-                    const namaBengkel = formData.get('nama_bengkel');
-                    const kota = formData.get('kota_kabupaten');
-                    const adminNumber = "6282217926707"; // Ganti No WA Admin di sini
+        // Helper untuk mengambil checkbox (karena bisa pilih lebih dari 1)
+        const getMultipleValues = (name) => {
+            const values = formData.getAll(name);
+            return values.length > 0 ? values.join(', ') : '-';
+        };
 
-                    const textMessage = `Halo Admin BAJM.\n\nSaya *${namaPemilik}* pemilik bengkel *${namaBengkel}* di *${kota}*.\n\nSaya sudah melengkapi formulir pendaftaran mitra di website. Mohon dicek datanya. Terima kasih.`;
-                    const waLink = `https://wa.me/${adminNumber}?text=${encodeURIComponent(textMessage)}`;
+        // 3. Susun Pesan WhatsApp
+        // Menggunakan format *Teks* untuk bold di WA dan %0A untuk enter (diurus encodeURIComponent)
+        let message = `*FORMULIR PENDAFTARAN MITRA RESELLER BAJM TASIKMALAYA*\n\n`;
+        message += `*=====================================================*`
 
-                    alert("Pendaftaran berhasil! Anda akan dialihkan ke WhatsApp Admin.");
-                    window.open(waLink, '_blank');
+        message += `*PAKET PILIHAN:* ${formData.get('paket_usaha')}\n`;
+        message += `----------------------------------\n`;
 
-                    form.reset();
-                    closeResellerModal();
-                } else {
-                    // --- JIKA ERROR ---
-                    alert('Gagal menyimpan data: ' + (data.message || 'Unknown error'));
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Terjadi kesalahan jaringan atau server.');
-            })
-            .finally(() => {
-                // Kembalikan tombol seperti semula
-                submitBtn.innerHTML = `<span id="btnText">${originalText}</span> <i class='bx bx-paper-plane'></i>`;
-                submitBtn.disabled = false;
-            });
+        message += `*DATA PEMILIK*\n`;
+        message += `1.) Nama  : ${formData.get('nama_pemilik')}\n`;
+        message += `2.) No WA : ${formData.get('no_wa')}\n`;
+        message += `3.) Email : ${formData.get('email') || '-'}\n\n`;
+
+        message += `*PROFIL BENGKEL*\n`;
+        message += `1.) Nama Bengkel: ${formData.get('nama_bengkel')}\n`;
+        message += `2.) Berdiri: ${formData.get('tanggal_berdiri') || '-'}\n`;
+        message += `3.) Kota   : ${formData.get('kota_kabupaten')}\n`;
+        message += `4.) Tipe   : ${formData.get('tipe_bengkel')}\n`;
+        message += `5.) Alamat : ${formData.get('alamat_lengkap')}\n\n`;
+
+        message += `*DETAIL OPERASIONAL*\n`;
+        message += `1.) Kendaraan: ${getMultipleValues('tipe_kendaraan[]')}\n`;
+        message += `2.) Merek    : ${getMultipleValues('merek_ditangani[]')}\n`;
+        message += `3.) Layanan  : ${getMultipleValues('layanan_tersedia[]')}\n\n`;
+
+        message += `*TAMBAHAN*\n`;
+        message += `1.) Kebutuhan Stok: ${formData.get('kebutuhan_stok') || '-'}\n`;
+        message += `2.) Kode Undangan : ${formData.get('kode_undangan') || '-'}\n`;
+
+        message += `----------------------------------\n`;
+        message += `Halo Admin, saya sudah mengisi form di website. Mohon dibantu proses selanjutnya. Terima kasih.`;
+
+        // 4. Kirim ke WhatsApp
+        const adminNumber = "6282217926707"; // Nomor Admin Anda
+        const waLink = `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`;
+
+        // Buka WA di tab baru
+        window.open(waLink, '_blank');
+
+        // 5. Reset Form & Tutup Modal
+        setTimeout(() => {
+            submitBtn.innerHTML = `<span id="btnText">${originalText}</span> <i class='bx bx-paper-plane'></i>`;
+            submitBtn.disabled = false;
+            form.reset();
+            window.closeResellerModal();
+        }, 1000);
     });
 }

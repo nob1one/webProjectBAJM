@@ -42,7 +42,7 @@
                             <p>Item Ready</p>
                         </div>
                         <div class="stat-item">
-                            <h3>24/7</h3>
+                            <h3>13/7</h3>
                             <p>Support Admin</p>
                         </div>
                         <div class="stat-item">
