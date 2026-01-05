@@ -41,7 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // 11. Panggil fungsi form reseller yang baru
     initResellerForm();
 
-
     // 7. Inisialisasi Scrollspy (Highlight Nav Link)
     // Disesuaikan untuk halaman non-index
     if (document.body.contains(document.getElementById('home'))) {
@@ -839,77 +838,262 @@ function initApparelFilter() {
     });
 }
 
-/* ==================== 14. LOGIKA MODAL KARIR ==================== */
+
+/* ==================== 14. LOGIKA MODAL KARIR & FORM WA (UPDATED) ==================== */
 function initCareerModal() {
-    const modal = document.getElementById('career-modal');
-    if (!modal) return; // Jika tidak di halaman karir, stop.
+    // --- BAGIAN 1: MODAL DETAIL (View Specs) ---
+    const modalDetail = document.getElementById('career-modal');
+    if (!modalDetail) return;
 
     const detailBtns = document.querySelectorAll('.career-detail-btn');
-    const closeBtn = document.getElementById('career-modal-close');
-
-    // Elemen dalam modal
+    const closeBtnDetail = document.getElementById('career-modal-close');
     const mTitle = document.getElementById('career-modal-title');
     const mStatus = document.getElementById('career-modal-status');
     const mSpecs = document.getElementById('career-modal-specs');
     const mFooter = document.getElementById('career-modal-footer');
 
-    // Fungsi Buka Modal
+    // --- BAGIAN 2: MODAL FORMULIR (Input Data) ---
+    const modalForm = document.getElementById('careerFormModal');
+    const closeBtnForm = document.getElementById('careerFormClose');
+    const formPositionTitle = document.getElementById('formPositionTitle');
+    const careerForm = document.getElementById('careerApplicationForm');
+    const btnSubmit = document.getElementById('btnCareerSubmit');
+
+    // Container Dinamis
+    const expContainer = document.getElementById('experience-container');
+    const eduContainer = document.getElementById('education-container');
+    const btnAddExp = document.getElementById('btnAddExp');
+    const btnAddEdu = document.getElementById('btnAddEdu');
+
+    // Variabel Posisi
+    let currentPosition = "";
+
+    // --- FUNGSI HELPER: TAMBAH PENGALAMAN KERJA ---
+    const addExperienceRow = () => {
+        const div = document.createElement('div');
+        div.classList.add('dynamic-card');
+        div.innerHTML = `
+            <div class="dynamic-header">
+                <span>Pengalaman</span>
+                <button type="button" class="btn-delete-row"><i class='bx bx-trash'></i></button>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>Posisi</label>
+                    <input type="text" class="inp-exp-posisi" placeholder="Contoh: Staff Gudang">
+                </div>
+                <div class="form-group">
+                    <label>Nama Perusahaan</label>
+                    <input type="text" class="inp-exp-perusahaan" placeholder="PT. Mencari Cinta">
+                </div>
+            </div>
+            <div class="form-grid-2" style="margin-top:0.5rem;">
+                <div class="form-group">
+                    <label>Mulai</label>
+                    <input type="date" class="inp-exp-start">
+                </div>
+                <div class="form-group">
+                    <label>Selesai</label>
+                    <input type="date" class="inp-exp-end">
+                </div>
+            </div>
+            <div class="form-group" style="margin-top:0.5rem;">
+                <label>Alasan Berhenti</label>
+                <input type="text" class="inp-exp-alasan" placeholder="Habis kontrak / Resign...">
+            </div>
+             <div class="form-group" style="margin-top:0.5rem;">
+                <label>Deskripsi Singkat</label>
+                <textarea class="inp-exp-desc" rows="2" placeholder="Tugas utama saya adalah..."></textarea>
+            </div>
+        `;
+        expContainer.appendChild(div);
+
+        // Pasang event listener untuk tombol hapus di row ini
+        div.querySelector('.btn-delete-row').addEventListener('click', () => div.remove());
+    };
+
+    // --- FUNGSI HELPER: TAMBAH PENDIDIKAN ---
+    const addEducationRow = () => {
+        const div = document.createElement('div');
+        div.classList.add('dynamic-card');
+        div.innerHTML = `
+            <div class="dynamic-header">
+                <span>Pendidikan</span>
+                <button type="button" class="btn-delete-row"><i class='bx bx-trash'></i></button>
+            </div>
+            <div class="form-group">
+                <label>Nama Instansi / Sekolah</label>
+                <input type="text" class="inp-edu-sekolah" placeholder="SMK N 2 Tasikmalaya">
+            </div>
+            <div class="form-grid-2" style="margin-top:0.5rem;">
+                <div class="form-group">
+                    <label>Jurusan</label>
+                    <input type="text" class="inp-edu-jurusan" placeholder="Teknik Otomotif">
+                </div>
+                <div class="form-group">
+                    <label>Tahun Lulus</label>
+                    <input type="number" class="inp-edu-lulus" placeholder="2020">
+                </div>
+            </div>
+        `;
+        eduContainer.appendChild(div);
+        div.querySelector('.btn-delete-row').addEventListener('click', () => div.remove());
+    };
+
+    // --- EVENT LISTENER MODAL & TOMBOL ---
+    if (btnAddExp) btnAddExp.addEventListener('click', addExperienceRow);
+    if (btnAddEdu) btnAddEdu.addEventListener('click', addEducationRow);
+
     const openCareerModal = (btn) => {
         const title = btn.getAttribute('data-title');
-        const status = btn.getAttribute('data-status'); // "true" atau "false" (string)
-        const specs = btn.getAttribute('data-specs'); // HTML string
-        const link = btn.getAttribute('data-link');
+        const status = btn.getAttribute('data-status');
+        const specs = btn.getAttribute('data-specs');
+        currentPosition = title;
 
-        // 1. Isi Data
         mTitle.textContent = title;
         mSpecs.innerHTML = specs;
 
-        // 2. Atur Badge Status
         if (status === 'true') {
             mStatus.textContent = "Lowongan Dibuka";
             mStatus.className = "career-badge open";
+            mFooter.innerHTML = `<button class="button button--primary button--block" id="btnOpenForm">Lamar Sekarang <i class='bx bx-send'></i></button>`;
 
-            // 3. Atur Tombol (Jika Buka -> Link ke GForm)
-            mFooter.innerHTML = `
-                <a href="${link}" target="_blank" class="button button--primary button--block">
-                    Lamar Sekarang <i class='bx bx-send'></i>
-                </a>
-            `;
+            setTimeout(() => {
+                document.getElementById('btnOpenForm').addEventListener('click', () => {
+                    closeCareerModal();
+                    openFormModal();
+                });
+            }, 100);
         } else {
             mStatus.textContent = "Lowongan Ditutup";
             mStatus.className = "career-badge closed";
-
-            // 3. Atur Tombol (Jika Tutup -> Tombol Mati)
-            mFooter.innerHTML = `
-                <button class="button button--disabled" disabled style="width:100%">
-                    Pendaftaran Belum Dibuka
-                </button>
-            `;
+            mFooter.innerHTML = `<button class="button button--disabled" disabled style="width:100%">Pendaftaran Belum Dibuka</button>`;
         }
 
-        // 4. Tampilkan Modal
-        modal.classList.add('show-modal');
+        modalDetail.classList.add('show-modal');
         document.body.style.overflow = 'hidden';
     };
 
-    // Fungsi Tutup Modal
     const closeCareerModal = () => {
-        modal.classList.remove('show-modal');
+        modalDetail.classList.remove('show-modal');
         document.body.style.overflow = 'auto';
     };
 
-    // Event Listeners
-    detailBtns.forEach(btn => {
-        btn.addEventListener('click', () => openCareerModal(btn));
+    const openFormModal = () => {
+        if (modalForm) {
+            formPositionTitle.textContent = currentPosition;
+            modalForm.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Reset Container & Tambah 1 row default jika kosong
+            if (expContainer.children.length === 0) addExperienceRow();
+            if (eduContainer.children.length === 0) addEducationRow();
+        }
+    };
+
+    const closeFormModal = () => {
+        if (modalForm) {
+            modalForm.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            careerForm.reset();
+            expContainer.innerHTML = ''; // Bersihkan dynamic field
+            eduContainer.innerHTML = '';
+        }
+    };
+
+    detailBtns.forEach(btn => btn.addEventListener('click', () => openCareerModal(btn)));
+    if (closeBtnDetail) closeBtnDetail.addEventListener('click', closeCareerModal);
+    if (closeBtnForm) closeBtnForm.addEventListener('click', closeFormModal);
+
+    window.addEventListener('click', (e) => {
+        if (e.target === modalDetail) closeCareerModal();
+        if (e.target === modalForm) closeFormModal();
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeCareerModal);
+    // --- LOGIKA SUBMIT FORM KE WHATSAPP (LOGIKA BARU) ---
+    if (careerForm) {
+        careerForm.addEventListener('submit', function (e) {
+            e.preventDefault();
 
-    // Klik di luar modal = tutup
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeCareerModal();
-    });
+            // 1. Loading State
+            const originalBtnText = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Menyusun Data...";
+            btnSubmit.disabled = true;
+
+            // 2. Ambil Data Statis
+            const formData = new FormData(this);
+
+            // 3. Susun Pesan WA
+            let msg = `*LAMARAN KERJA - BAJM TASIKMALAYA*\n`;
+            msg += `================================\n`;
+            msg += `*POSISI DILAMAR: ${currentPosition}*\n\n`;
+
+            msg += `*A. DATA PRIBADI*\n`;
+            msg += `Nama: ${formData.get('nama_pelamar')}\n`;
+            msg += `Email: ${formData.get('email_pelamar')}\n`;
+            msg += `WhatsApp: ${formData.get('wa_pelamar')}\n`;
+            msg += `Summary: ${formData.get('summary_pribadi') || '-'}\n\n`;
+
+            // 4. Loop Data Pengalaman Kerja (Dynamic)
+            msg += `*B. PENGALAMAN KERJA*\n`;
+            const expCards = expContainer.querySelectorAll('.dynamic-card');
+            if (expCards.length === 0) {
+                msg += "- Belum ada pengalaman / Fresh Graduate\n";
+            } else {
+                expCards.forEach((card, index) => {
+                    const pos = card.querySelector('.inp-exp-posisi').value;
+                    const pt = card.querySelector('.inp-exp-perusahaan').value;
+                    const start = card.querySelector('.inp-exp-start').value;
+                    const end = card.querySelector('.inp-exp-end').value;
+                    const desc = card.querySelector('.inp-exp-desc').value;
+
+                    if (pos || pt) { // Hanya masukkan jika ada isinya
+                        msg += `${index + 1}. *${pos}* di ${pt}\n`;
+                        msg += `   (${start} s/d ${end})\n`;
+                        msg += `   Desc: ${desc}\n\n`;
+                    }
+                });
+            }
+            msg += `\n`;
+
+            // 5. Loop Data Pendidikan (Dynamic)
+            msg += `*C. PENDIDIKAN*\n`;
+            const eduCards = eduContainer.querySelectorAll('.dynamic-card');
+            eduCards.forEach((card, index) => {
+                const school = card.querySelector('.inp-edu-sekolah').value;
+                const major = card.querySelector('.inp-edu-jurusan').value;
+                const year = card.querySelector('.inp-edu-lulus').value;
+
+                if (school) {
+                    msg += `${index + 1}. ${school} (${major})\n`;
+                    msg += `   Lulus: ${year}\n`;
+                }
+            });
+            msg += `\n`;
+
+            // 6. Keahlian
+            msg += `*D. KEAHLIAN*\n`;
+            msg += `${formData.get('keahlian') || '-'}\n`;
+
+            msg += `================================\n`;
+            msg += `Saya menyatakan data di atas benar. Mohon dicek.`;
+
+            // 7. Kirim
+            const adminNumber = "6287723477387"; // Ganti No WA HRD
+            const waLink = `https://wa.me/${adminNumber}?text=${encodeURIComponent(msg)}`;
+
+            window.open(waLink, '_blank');
+
+            setTimeout(() => {
+                btnSubmit.innerHTML = originalBtnText;
+                btnSubmit.disabled = false;
+                closeFormModal();
+            }, 1000);
+        });
+    }
 }
+
+
 /* ==================== 14. LOGIKA FORM RESELLER (LANGSUNG KE WA) ==================== */
 function initResellerForm() {
     const modal = document.getElementById('resellerModal');

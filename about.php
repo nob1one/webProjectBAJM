@@ -61,8 +61,7 @@
                 <div class="container grid">
                     <div class="visi-misi__container reveal-left" data-delay="200">
                         <h3 class="visi-misi__title">Visi Kami</h3>
-                        <p>Menjadi distributor sparepart dan bengkel motor terdepan, terlengkap, dan paling terpercaya
-                            di wilayah Priangan Timur, yang mengutamakan kualitas produk dan kepuasan pelanggan.</p>
+                        <p>Menjadi bengkel motor yamg jujur dan berkualitas, sambil berusaha taat kepada Allah, bekerja dengan baik, .</p>
                     </div>
 
                     <div class="visi-misi__container reveal-right" data-delay="400">

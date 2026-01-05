@@ -9,7 +9,7 @@ $jobs = [
     [
         "id" => "admin",
         "title" => "Staff Admin",
-        "status" => true, // Sedang DIBUKA
+        "status" => false, // Sedang Open
         "icon" => "bx-desktop",
         "specs" => "
             <li>Wanita, Usia Max 27 Tahun.</li>
@@ -21,7 +21,7 @@ $jobs = [
     [
         "id" => "kasir",
         "title" => "Kasir",
-        "status" => false, // Sedang DITUTUP
+        "status" => false, // Sedang Close
         "icon" => "bx-money",
         "specs" => "
             <li>Wanita, Usia Max 25 Tahun.</li>
@@ -32,7 +32,7 @@ $jobs = [
     [
         "id" => "manajer",
         "title" => "Manajer Operasional",
-        "status" => false,
+        "status" => true,
         "icon" => "bx-briefcase-alt-2",
         "specs" => "
             <li>Pria/Wanita, Usia Max 35 Tahun.</li>
@@ -43,7 +43,7 @@ $jobs = [
     [
         "id" => "gudang",
         "title" => "Staff Gudang",
-        "status" => true,
+        "status" => false,
         "icon" => "bx-package",
         "specs" => "
             <li>Pria, Fisik kuat & sehat.</li>
@@ -54,7 +54,7 @@ $jobs = [
     [
         "id" => "marketing",
         "title" => "Marketing",
-        "status" => true,
+        "status" => false,
         "icon" => "bx-line-chart",
         "specs" => "
             <li>Pria/Wanita, Komunikatif & Supel.</li>
@@ -65,7 +65,7 @@ $jobs = [
     [
         "id" => "media",
         "title" => "Media Produksi / Kreatif",
-        "status" => true,
+        "status" => false,
         "icon" => "bx-camera-movie",
         "specs" => "
             <li>Menguasai Videografi & Fotografi dasar.</li>
@@ -118,9 +118,9 @@ $jobs = [
                                 <div class="career-item__info">
                                     <h3 class="career-item__title"><?php echo $job['title']; ?></h3>
                                     <?php if ($job['status']): ?>
-                                        <span class="career-badge open">Dibuka</span>
+                                        <span class="career-badge open">Open</span>
                                     <?php else: ?>
-                                        <span class="career-badge closed">Ditutup</span>
+                                        <span class="career-badge closed">Close</span>
                                     <?php endif; ?>
                                 </div>
                             </div>
@@ -128,8 +128,7 @@ $jobs = [
                             <button class="button button--primary career-detail-btn"
                                 data-title="<?php echo $job['title']; ?>"
                                 data-status="<?php echo $job['status'] ? 'true' : 'false'; ?>"
-                                data-specs="<?php echo htmlspecialchars($job['specs']); ?>"
-                                data-link="<?php echo $link_google_form; ?>">
+                                data-specs="<?php echo htmlspecialchars($job['specs']); ?>">
                                 Lihat Detail <i class='bx bx-chevron-right'></i>
                             </button>
                         </div>
@@ -139,6 +138,7 @@ $jobs = [
             </div>
         </section>
     </main>
+
 
     <div class="modal" id="career-modal">
         <div class="modal__content career-modal-content">
@@ -155,6 +155,79 @@ $jobs = [
 
             <div class="career-modal__footer" id="career-modal-footer">
             </div>
+        </div>
+    </div>
+
+    <div class="reseller-modal" id="careerFormModal">
+        <div class="reseller-modal__content content-wide">
+            <div class="reseller-modal__close" id="careerFormClose">
+                <i class='bx bx-x'></i>
+            </div>
+
+            <div class="reseller-modal__header">
+                <h3>Formulir Lamaran Kerja</h3>
+                <p>Melamar untuk posisi: <span id="formPositionTitle" style="font-weight:bold; color:var(--navy-color); text-transform:uppercase;">...</span></p>
+            </div>
+
+            <form id="careerApplicationForm" class="contact__form-grid">
+
+                <div class="form-section-title">Data Pribadi</div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Nama Lengkap <span class="text-danger">*</span></label>
+                        <input type="text" name="nama_pelamar" required placeholder="Sesuai KTP">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Aktif <span class="text-danger">*</span></label>
+                        <input type="email" name="email_pelamar" required placeholder="contoh@gmail.com">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>No. WhatsApp <span class="text-danger">*</span></label>
+                    <input type="tel" name="wa_pelamar" required placeholder="08xxxxx">
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Summary Pribadi (Tentang Anda)</label>
+                    <textarea name="summary_pribadi" rows="3" placeholder="Ceritakan singkat tentang diri Anda, karakter, dan tujuan karir..."></textarea>
+                </div>
+
+                <div class="form-section-title">
+                    Pengalaman Kerja
+                    <button type="button" class="button button--small-outline" id="btnAddExp" style="margin-left:auto; font-size:0.8rem;">
+                        <i class='bx bx-plus'></i> Tambah
+                    </button>
+                </div>
+                <div id="experience-container">
+                </div>
+                <p class="form-text" style="margin-bottom: 1rem;">*Kosongkan jika Fresh Graduate.</p>
+
+
+                <div class="form-section-title">
+                    Riwayat Pendidikan
+                    <button type="button" class="button button--small-outline" id="btnAddEdu" style="margin-left:auto; font-size:0.8rem;">
+                        <i class='bx bx-plus'></i> Tambah
+                    </button>
+                </div>
+                <div id="education-container">
+                </div>
+
+                <div class="form-section-title">Keahlian & Skill</div>
+                <div class="form-group">
+                    <label>Sebutkan Keahlian Anda (Hard Skill & Soft Skill)</label>
+                    <textarea name="keahlian" rows="3" placeholder="Contoh: Ms. Excel Advance, Public Speaking, Bongkar Mesin Matic, Adobe Photoshop..."></textarea>
+                </div>
+
+                <div style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                    <button type="submit" id="btnCareerSubmit" class="button button--primary button--block">
+                        Kirim Lamaran ke WhatsApp <i class='bx bx-paper-plane'></i>
+                    </button>
+                    <small style="display:block; text-align:center; margin-top:0.5rem; color:#888;">
+                        Data akan disusun otomatis menjadi pesan WhatsApp.
+                    </small>
+                </div>
+            </form>
         </div>
     </div>
 

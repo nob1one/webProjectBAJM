@@ -104,7 +104,7 @@
                     <div class="pricing__card reveal-up" data-delay="100">
                         <div class="pricing__header">
                             <span class="pricing__subtitle">Starter</span>
-                            <h3 class="pricing__title">Rp 50 Juta</h3>
+                            <h3 class="pricing__title">Rp 10 Juta</h3>
                             <p class="pricing__desc">Cocok untuk bengkel pemula / rintisan.</p>
                         </div>
                         <ul class="pricing__list">
@@ -112,10 +112,9 @@
                             <li><i class='bx bx-check'></i> 2 Karton Oli Motul/Shell</li>
                             <li><i class='bx bx-check'></i> 1 Set Kampas Rem (Depan/Blk)</li>
                             <li><i class='bx bx-check'></i> 1 Set Filter Udara</li>
-                            <li><i class='bx bx-check'></i> <b>Bonus:</b> Spanduk Bengkel</li>
                         </ul>
                         <div class="pricing__actions">
-                            <a href="LINK_GOOGLE_DRIVE_50JT_DISINI" target="_blank" class="button button--link small">
+                            <a href="https://docs.google.com/spreadsheets/d/1cVjFjiVIHjru4bkLtx30qkI6J_Mzlka_LbQtj_d_Nmo/export?format=xlsx" onclick="triggerDownloadAnimation()" class="button button--link small">
                                 <i class='bx bxs-download'></i> Download List Detail
                             </a>
                             <button class="button button--primary button--block" onclick="openResellerModal('Paket 50 Juta')" id="resellermodalpaket">
@@ -128,18 +127,16 @@
                         <div class="pricing__badge">Paling Laris</div>
                         <div class="pricing__header">
                             <span class="pricing__subtitle">Growing</span>
-                            <h3 class="pricing__title">Rp 60 Juta</h3>
+                            <h3 class="pricing__title">Rp 80 Juta</h3>
                             <p class="pricing__desc">Lengkap untuk bengkel menengah.</p>
                         </div>
                         <ul class="pricing__list">
-                            <li><i class='bx bx-check'></i> 35 Pcs Ban FDR (Lengkap)</li>
-                            <li><i class='bx bx-check'></i> 4 Karton Oli (Matic & Sport)</li>
-                            <li><i class='bx bx-check'></i> Paket CVT Upgrade (Roller/Belt)</li>
+                            <li><i class='bx bx-check'></i> 46 Pcs Ban FDR (Berbagai Jenis & Ukuran)</li>
+                            <li><i class='bx bx-check'></i> 10 Karton Oli (bebek, Matic & Sport)</li>
+                            <li><i class='bx bx-check'></i> Paket CVT (Roller/Belt)</li>
                             <li><i class='bx bx-check'></i> Sparepart Fast Moving Lengkap</li>
-                            <li><i class='bx bx-check'></i> <b>Bonus:</b> Kaos & Tools Kit</li>
-                        </ul>
                         <div class="pricing__actions">
-                            <a href="LINK_GOOGLE_DRIVE_60JT_DISINI" target="_blank" class="button button--link small">
+                            <a href="https://docs.google.com/spreadsheets/d/1Bn9QTPOjePUXBh6vxy9FaMo6uPIgzutaTN_mQI2FR8M/export?format=xlsx" onclick="triggerDownloadAnimation()" class="button button--link small">
                                 <i class='bx bxs-download'></i> Download List Detail
                             </a>
                             <button class="button button--primary button--block" onclick="openResellerModal('Paket 60 Juta')">
@@ -311,8 +308,6 @@
     </div>
 
     <?php include "footer.php" ?>
-
-    <a href="#" class="scrollup" id="scroll-up"><i class='bx bx-up-arrow-alt scrollup__icon'></i></a>
     <script src="script.js"></script>
 </body>
 

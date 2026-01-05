@@ -3120,6 +3120,71 @@ textarea.contact__form-input {
     }
 }
 
+/* TAMBAHAN UNTUK MODAL FORM KARIR */
+
+/* Header Form */
+.reseller-modal__header {
+    border-bottom: 1px solid var(--beige-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Style Input File agar rapi */
+#file_dummy {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px dashed var(--gold-color);
+    background-color: #fffbf5;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+/* Pastikan style Checkbox Pill (yang dipakai di script.js) sudah ada */
+/* Jika belum, pastikan kode ini ada di style2.css Anda (sudah ada di kode original tapi pastikan ini) */
+
+.checkbox-group-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--white-color);
+    border: 1px solid var(--beige-color);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.checkbox-pill i {
+    font-size: 1.1rem;
+    color: var(--gold-color);
+}
+
+.checkbox-pill input[type="radio"] {
+    display: none;
+    /* Sembunyikan radio asli */
+}
+
+/* Efek saat dipilih (Checked) */
+.checkbox-pill:has(input:checked) {
+    background-color: var(--navy-color);
+    color: var(--gold-color);
+    border-color: var(--navy-color);
+    box-shadow: 0 4px 10px rgba(0, 3, 43, 0.2);
+}
+
+/* Fallback untuk browser lama yang tidak support :has */
+.checkbox-pill input:checked+i {
+    color: var(--white-color);
+}
+
 /* ==========================================================================
     RESELLER PAGE STYLES (TOTAL REVAMP)
     ========================================================================== */
@@ -3266,7 +3331,7 @@ textarea.contact__form-input {
     margin-top: 3rem;
 }
 
-#paket-usaha{
+#paket-usaha {
     background-color: white;
 }
 
@@ -3646,4 +3711,73 @@ textarea.contact__form-input {
 
 .reseller-modal__content::-webkit-scrollbar-thumb:hover {
     background: var(--gold-color);
+}
+
+/* ==================== STYLE TAMBAHAN UNTUK FORM KARIR DINAMIS ==================== */
+
+/* Container Kartu Dinamis */
+.dynamic-card {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.dynamic-card:hover {
+    border-color: var(--gold-color);
+    background-color: #fffbf5;
+    /* Sedikit kuning saat hover */
+}
+
+/* Header di dalam kartu (Judul Kiri, Tombol Hapus Kanan) */
+.dynamic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 0.5rem;
+}
+
+.dynamic-header span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy-color);
+    text-transform: uppercase;
+}
+
+/* Tombol Hapus Row */
+.btn-delete-row {
+    color: #ff4d4f;
+    background: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.btn-delete-row:hover {
+    background-color: #ffccc7;
+}
+
+/* Tombol Tambah Kecil */
+.button--small-outline {
+    background: transparent;
+    border: 1px solid var(--navy-color);
+    color: var(--navy-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+}
+
+.button--small-outline:hover {
+    background-color: var(--navy-color);
+    color: var(--white-color);
 }
