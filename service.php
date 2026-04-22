@@ -100,8 +100,8 @@
                             <div class="service-card__content">
                                 <div class="service-card__icon-box"><i class='bx bxs-component'></i></div>
                                 <div class="service-card__info">
-                                    <h3 class="service-card__title">Pemasangan Sparepart</h3>
-                                    <span class="service-card__price">Gratis / Berbayar*</span>
+                                    <h3 class="service-card__title">Ganti Ban</h3>
+                                    <span class="service-card__price">Estimasi : 15 menit</span>
                                 </div>
                             </div>
                             <button class="service-card__button" onclick="openServiceModal('part')">
@@ -150,13 +150,15 @@
                     </div>
 
                     <div class="service-modal__body">
-                        <div class="service-modal__img-wrapper">
-                            <img id="modal-service-img" src="" alt="Foto Service">
-                        </div>
+                        <div class="service-modal__left-col">
+                            <div class="service-modal__img-wrapper">
+                                <img id="modal-service-img" src="" alt="Foto Service">
+                            </div>
 
-                        <div class="service-modal__section">
-                            <h4>Deskripsi Pengerjaan:</h4>
-                            <p id="modal-service-desc">Keterangan pengerjaan...</p>
+                            <div class="service-modal__section">
+                                <h4>Deskripsi Pengerjaan:</h4>
+                                <p id="modal-service-desc">Keterangan pengerjaan...</p>
+                            </div>
                         </div>
 
                         <div class="service-modal__section">

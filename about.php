@@ -61,17 +61,19 @@
                 <div class="container grid">
                     <div class="visi-misi__container reveal-left" data-delay="200">
                         <h3 class="visi-misi__title">Visi Kami</h3>
-                        <p>Menjadi bengkel motor yamg jujur dan berkualitas, sambil berusaha taat kepada Allah, bekerja dengan baik, .</p>
+                        <p>Menjadi bengkel motor yang jujur dan berkualitas, dengan tetap berusaha taat kepada Allah, bekerja secara profesional, serta menggunakan rezeki yang diperoleh untuk kebaikan dan ibadah.</p>
                     </div>
 
                     <div class="visi-misi__container reveal-right" data-delay="400">
                         <h3 class="visi-misi__title">Misi Kami</h3>
                         <ul class="visi-misi__list">
-                            <li>Menyediakan produk sparepart 100% orisinal dan bergaransi.</li>
-                            <li>Memberikan layanan servis yang profesional, cepat, dan akurat.</li>
-                            <li>Mengembangkan jaringan kemitraan (reseller) yang saling menguntungkan.</li>
-                            <li>Terus berinovasi dalam layanan dan teknologi perbengkelan modern.</li>
-                            <li>Menciptakan lingkungan kerja yang positif dan sejahtera bagi karyawan.</li>
+                            <li>Menjual suku cadang (spare part) motor yang berkualitas dan asli.</li>
+                            <li>Melayani pelanggan dengan ramah, cepat, dan jujur.</li>
+                            <li>Menyediakan penjualan melalui toko offline dan online agar mudah diakses oleh semua orang.</li>
+                            <li>Menjalin kerja sama dengan bengkel serta komunitas motor.</li>
+                            <li>belajar dan memperbaiki diri agar menjadi lebih baik dari waktu ke waktu.</li>
+                            <li>Menggunakan hasil usaha untuk zakat, infak, dan sedekah.</li>
+                            <li>Membahagiakan orang tua, keluarga, dan sesama.</li>
                         </ul>
                     </div>
                 </div>

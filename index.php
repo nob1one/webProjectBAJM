@@ -30,6 +30,8 @@
                 </div>
                 <div class="hero-slide">
                 </div>
+                <div class="hero-slide">
+                </div>
 
                 <div class="hero__container container">
                     <div class="hero__data">
@@ -45,6 +47,7 @@
                     <div class="hero-nav-dot active" data-slide="0"></div>
                     <div class="hero-nav-dot" data-slide="1"></div>
                     <div class="hero-nav-dot" data-slide="2"></div>
+                    <div class="hero-nav-dot" data-slide="3"></div>
                 </div>
             </div>
         </section>

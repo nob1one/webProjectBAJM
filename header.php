@@ -15,10 +15,10 @@
 
                     <ul class="nav__dropdown-menu">
                         <li class="nav__dropdown-item">
-                            <a href="#about" class="nav__link">Profile</a>
+                            <a href="about.php#about-profile" class="nav__link">Profile</a>
                         </li>
                         <li class="nav__dropdown-item">
-                            <a href="about.php" class="nav__link">Visi Misi</a>
+                            <a href="about.php#visi-misi" class="nav__link">Visi Misi</a>
                         </li>
                         <li class="nav__dropdown-item"><a href="index.php#location" class="nav__link">Contact Us</a></li>
                     </ul>

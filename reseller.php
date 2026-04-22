@@ -163,8 +163,8 @@
                     <label style="color: #003049; font-weight: bold;">Paket Kemitraan Pilihan:</label>
                     <select name="paket_usaha" id="paketSelect" class="form-control" style="width: 100%; padding: 8px; margin-top: 5px;">
                         <option value="Umum">-- Saya Ingin Konsultasi Dulu --</option>
-                        <option value="Paket Starter (50 Juta)">Paket Starter (50 Juta)</option>
-                        <option value="Paket Growing (60 Juta)">Paket Growing (60 Juta)</option>
+                        <option value="Paket Starter (50 Juta)">Paket Starter (10 Juta)</option>
+                        <option value="Paket Growing (60 Juta)">Paket Growing (80 Juta)</option>
                     </select>
                     <small class="text-muted">*Anda bisa mengubah pilihan ini jika ragu.</small>
                 </div>
